@@ -29,6 +29,7 @@ import app.bloodytube.data.Settings
 import app.bloodytube.data.Side
 import app.bloodytube.ui.Ink
 import app.bloodytube.ui.Nav
+import app.bloodytube.ui.localizedLabel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

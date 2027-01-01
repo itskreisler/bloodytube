@@ -138,7 +138,7 @@ private val STRING_IDS = mapOf(
     "Not enough room on this phone" to R.string.not_enough_room_on_this_phone,
     "Not liked" to R.string.not_liked,
     "Nothing found" to R.string.nothing_found,
-    "Nothing found for “$query”" to R.string.nothing_found_for_query,
+    "Nothing found for “\$query”" to R.string.nothing_found_for_query,
     "Nothing here" to R.string.nothing_here,
     "Nothing here yet" to R.string.nothing_here_yet,
     "Off" to R.string.off,
@@ -351,7 +351,7 @@ private fun translated(context: android.content.Context, text: String): String {
             pattern.findAll(result).toList().asReversed().forEach { match ->
                 val number = match.groupValues[1].toInt()
                 val count = resources.getQuantityString(id, number, number)
-                result = result.replaceRange(match.range, if ('+' in match.value) count.replaceFirst(' ', "+ ") else count)
+                result = result.replaceRange(match.range, if ('+' in match.value) count.replaceFirst(" ", "+ ") else count)
             }
         }
         return result
