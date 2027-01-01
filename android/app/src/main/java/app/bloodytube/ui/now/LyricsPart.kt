@@ -81,7 +81,7 @@ private fun Timed(now: Now, lyrics: Lyrics) {
             if (line.text.isBlank()) Spacer(Modifier.height(22.dp))
             else {
                 val color = animateColorAsState(if (state == 0) Ink.Text else if (state < 0) Ink.Faint else Ink.Dim.copy(alpha = 0.55f), tween(260), label = "line")
-                Text(line.text, Modifier.fillMaxWidth().clickable(onClickLabel = "Play from here") { Play.seek(line.atMs); at.intValue = i; free = false }.heightIn(min = 48.dp).padding(horizontal = 22.dp, vertical = 9.dp), style = big, color = color.value)
+                app.bloodytube.ui.SpanishText(line.text, Modifier.fillMaxWidth().clickable(onClickLabel = localizedLabel("Play from here")) { Play.seek(line.atMs); at.intValue = i; free = false }.heightIn(min = 48.dp).padding(horizontal = 22.dp, vertical = 9.dp), style = big, color = color.value)
             }
         }
         if (lyrics.source.isNotBlank()) item("source") { Source(lyrics.source) }
@@ -91,10 +91,10 @@ private fun Timed(now: Now, lyrics: Lyrics) {
 @Composable
 private fun Plain(lyrics: Lyrics) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 20.dp, bottom = 96.dp)) {
-        item("words") { Text(lyrics.text, Modifier.padding(horizontal = 22.dp), style = Type.Head.copy(fontWeight = FontWeight.Medium, lineHeight = 28.sp)) }
+        item("words") { app.bloodytube.ui.SpanishText(lyrics.text, Modifier.padding(horizontal = 22.dp), style = Type.Head.copy(fontWeight = FontWeight.Medium, lineHeight = 28.sp)) }
         if (lyrics.source.isNotBlank()) item("source") { Source(lyrics.source) }
     }
 }
 
 @Composable
-private fun Source(name: String) = Text(name, Modifier.padding(horizontal = 22.dp, vertical = 18.dp), style = Type.Small)
+private fun Source(name: String) = app.bloodytube.ui.SpanishText(name, Modifier.padding(horizontal = 22.dp, vertical = 18.dp), style = Type.Small)

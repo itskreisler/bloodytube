@@ -52,14 +52,14 @@ internal fun Modifier.pressOrHold(says: String? = null, onHold: (() -> Unit)?, o
     val touch = remember { MutableInteractionSource() }
     val down by touch.collectIsPressedAsState()
     val at by animateFloatAsState(if (down) 0.97f else 1f, label = "press")
-    return scale(at).combinedClickable(touch, null, onClickLabel = says, role = Role.Button, onLongClickLabel = if (onHold == null) null else "More", onLongClick = onHold, onClick = onPress)
+    return scale(at).combinedClickable(touch, null, onClickLabel = says?.let { localizedLabel(it) }, role = Role.Button, onLongClickLabel = if (onHold == null) null else localizedLabel("More"), onLongClick = onHold, onClick = onPress)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun SongRow(track: Track, menu: (Track) -> Unit, modifier: Modifier = Modifier, current: Boolean = false, onPress: () -> Unit) {
     Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).combinedClickable(role = Role.Button, onLongClickLabel = "More", onLongClick = { menu(track) }, onClick = onPress).padding(start = 16.dp),
+        modifier.fillMaxWidth().heightIn(min = 56.dp).combinedClickable(role = Role.Button, onLongClickLabel = localizedLabel("More"), onLongClick = { menu(track) }, onClick = onPress).padding(start = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(48.dp), Alignment.Center) {
@@ -67,9 +67,9 @@ internal fun SongRow(track: Track, menu: (Track) -> Unit, modifier: Modifier = M
             if (current) Box(Modifier.fillMaxSize().background(Color(0x99000000), RoundedCornerShape(6.dp)), Alignment.Center) { Bars() }
         }
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
-            Text(track.title, style = Type.Label, color = if (current) Ink.Bright else Ink.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(track.title, style = Type.Label, color = if (current) Ink.Bright else Ink.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val facts = listOf(track.artist, if (track.durationMs > 0) clock(track.durationMs) else "").filter { it.isNotEmpty() }.joinToString(" • ")
-            if (facts.isNotEmpty()) Text(facts, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (facts.isNotEmpty()) app.bloodytube.ui.SpanishText(facts, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Tap(Icons.Rounded.MoreVert, "More for ${track.title}", size = 20.dp, tint = Ink.Dim) { menu(track) }
     }
@@ -80,8 +80,8 @@ internal fun CardRow(card: Card, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().heightIn(min = 68.dp).press("Open") { Nav.go(Spot.Mix(card)) }.padding(horizontal = 16.dp, vertical = 4.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         CardArt(card, 56)
         Column(Modifier.weight(1f)) {
-            Text(card.title, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (card.by.isNotEmpty()) Text(card.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(card.title, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (card.by.isNotEmpty()) app.bloodytube.ui.SpanishText(card.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -100,8 +100,8 @@ private fun Tile(title: String, by: String, round: Boolean, onHold: (() -> Unit)
     val align = if (round) TextAlign.Center else TextAlign.Start
     Column(Modifier.width(150.dp).pressOrHold(null, onHold, onPress)) {
         art()
-        Text(title, Modifier.fillMaxWidth().padding(top = 8.dp), style = Type.Label, textAlign = align, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (by.isNotEmpty()) Text(by, Modifier.fillMaxWidth().padding(top = 2.dp), style = Type.Small, textAlign = align, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(title, Modifier.fillMaxWidth().padding(top = 8.dp), style = Type.Label, textAlign = align, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (by.isNotEmpty()) app.bloodytube.ui.SpanishText(by, Modifier.fillMaxWidth().padding(top = 2.dp), style = Type.Small, textAlign = align, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -110,8 +110,8 @@ private fun Tile(title: String, by: String, round: Boolean, onHold: (() -> Unit)
 internal fun ShelfHead(title: String, note: String = "", action: @Composable () -> Unit = {}) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 16.dp, end = 12.dp, top = 18.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            if (note.isNotEmpty()) Text(note, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (title.isNotEmpty()) Text(title, Modifier.semantics { heading() }, style = Type.Title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (note.isNotEmpty()) app.bloodytube.ui.SpanishText(note, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (title.isNotEmpty()) app.bloodytube.ui.SpanishText(title, Modifier.semantics { heading() }, style = Type.Title, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         action()
     }
@@ -121,7 +121,7 @@ internal fun ShelfHead(title: String, note: String = "", action: @Composable () 
 internal fun BackRow(title: String, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 4.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
         Tap(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onPress = onBack)
-        Text(title, Modifier.padding(start = 4.dp).semantics { heading() }, style = Type.Title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(title, Modifier.padding(start = 4.dp).semantics { heading() }, style = Type.Title, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -135,7 +135,8 @@ private fun songId(now: Now): String = now.item?.takeIf { it.side == Side.Music 
 @Composable
 private fun Bars() {
     val on by remember { Play.now.map { it.playing }.distinctUntilChanged() }.collectAsState(Play.now.value.playing)
-    val size = Modifier.size(20.dp).semantics { contentDescription = "Current song" }
+    val currentSongLabel = localizedLabel("Current song")
+    val size = Modifier.size(20.dp).semantics { contentDescription = currentSongLabel }
     if (on && !Nav.playerOpen) MovingBars(size) else Canvas(size) { repeat(3) { bar(it, 0.35f) } }
 }
 

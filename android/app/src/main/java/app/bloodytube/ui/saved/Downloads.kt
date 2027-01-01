@@ -54,7 +54,7 @@ fun DownloadsPage(pad: PaddingValues) {
     val single = remember(mine, held) { mine.filter { it.own || it.id !in held } }
     val done = remember(mine) { mine.filter { it.step == Step.Done } }
     Column(Modifier.fillMaxSize()) {
-        Text("Downloads", Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp).semantics { heading() }, style = Type.Huge)
+        app.bloodytube.ui.SpanishText("Downloads", Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp).semantics { heading() }, style = Type.Huge)
         Items(single, pad, inOrder = false) {
             if (mine.isEmpty()) item("empty") { if (side == Side.Tube) Notice("No downloaded videos yet", "Press Download under a video or on a playlist. Downloads play without internet.") else Notice("No downloaded songs yet", "Press Download on a playlist, or in the menu of a song. Downloads play without internet.") }
             else item("head") { Head(if (side == Side.Tube) Icons.Rounded.VideoLibrary else Icons.Rounded.MusicNote, if (side == Side.Tube) "Videos" else "Songs", factsOf(done), mine.size - done.size, done.isNotEmpty()) { playSaved(done, 0) } }
@@ -110,15 +110,20 @@ private fun Items(all: List<Saved>, pad: PaddingValues, inOrder: Boolean, top: L
 }
 
 /** "12 songs • 45 min • 130 MB" */
+@Composable
 private fun factsOf(all: List<Saved>, count: Boolean = true): String {
     val n = all.size
-    val many = if (all.firstOrNull()?.side == Side.Music) (if (n == 1) "1 song" else "$n songs") else if (n == 1) "1 video" else "$n videos"
+    val resources = LocalContext.current.resources
+    val many = when (all.firstOrNull()?.side) {
+        Side.Music -> resources.getQuantityString(R.plurals.song_count, n, n)
+        else -> resources.getQuantityString(R.plurals.video_count, n, n)
+    }
     val size = all.sumOf { if (it.step == Step.Done) it.size else 0L }
     return listOf(if (count) many else "", lasts(all.sumOf { it.durationMs }), if (size > 0) sizeOf(size) else "").filter { it.isNotEmpty() }.joinToString(" • ")
 }
 
 @Composable
-private fun Title(text: String) = Text(text, Modifier.padding(start = 16.dp, top = 16.dp, bottom = 6.dp).semantics { heading() }, style = Type.Title)
+private fun Title(text: String) = app.bloodytube.ui.SpanishText(text, Modifier.padding(start = 16.dp, top = 16.dp, bottom = 6.dp).semantics { heading() }, style = Type.Title)
 
 /** The first cover with the edges of more behind it, or four covers of an own mix of songs. */
 @Composable
@@ -141,8 +146,8 @@ private fun PackRow(p: Pack, all: List<Saved>) {
     Row(Modifier.fillMaxWidth().press("Open") { Nav.go(Spot.SavedList(p.id)) }.padding(horizontal = 16.dp, vertical = 8.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         if (p.side == Side.Tube) PackArt(all, 128.dp, 72.dp) else PackArt(all, 64.dp, 64.dp)
         Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
-            Text(p.title, style = Type.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(factsOf(all), style = Type.Small, maxLines = 2)
+            app.bloodytube.ui.SpanishText(p.title, style = Type.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(factsOf(all), style = Type.Small, maxLines = 2)
             if (done < all.size) Along(all, done)
         }
         Icon(Icons.Rounded.ChevronRight, null, Modifier.size(24.dp), Ink.Dim)
@@ -154,7 +159,7 @@ private fun PackRow(p: Pack, all: List<Saved>) {
 private fun Along(all: List<Saved>, done: Int) {
     val failed = all.count { it.step == Step.Failed }
     RedLine(all.sumOf { if (it.step == Step.Done) 1.0 else it.part.toDouble() }.toFloat() / all.size)
-    Text("$done of ${all.size} ready" + if (failed > 0) " • $failed did not load" else "", style = Type.Small, color = if (failed > 0) Ink.Bright else Ink.Dim)
+    app.bloodytube.ui.SpanishText("$done of ${all.size} ready" + if (failed > 0) " • $failed did not load" else "", style = Type.Small, color = if (failed > 0) Ink.Bright else Ink.Dim)
 }
 
 @Composable
@@ -165,24 +170,24 @@ private fun PackHead(p: Pack, all: List<Saved>, done: List<Saved>) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             if (p.side == Side.Tube) PackArt(all, 160.dp, 90.dp) else PackArt(all, 120.dp, 120.dp)
             Column(Modifier.weight(1f), Arrangement.spacedBy(5.dp)) {
-                Text(p.title, style = Type.Title, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                if (p.by.isNotEmpty()) Text(p.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(factsOf(all), style = Type.Small)
+                app.bloodytube.ui.SpanishText(p.title, style = Type.Title, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                if (p.by.isNotEmpty()) app.bloodytube.ui.SpanishText(p.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(factsOf(all), style = Type.Small)
             }
         }
         if (done.size < all.size) Column(verticalArrangement = Arrangement.spacedBy(5.dp)) { Along(all, done.size) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Button({ playSaved(done, 0) }, Modifier.weight(1f), done.isNotEmpty(), colors = ButtonDefaults.buttonColors(Ink.Text, Ink.Back)) { Text("Play all", style = Type.Label, color = LocalContentColor.current, maxLines = 1) }
-            Button({ playSaved(done, 0, mixed = true) }, Modifier.weight(1f), done.isNotEmpty(), colors = ButtonDefaults.buttonColors(Ink.Chip, Ink.Text)) { Text("Shuffle", style = Type.Label, color = LocalContentColor.current, maxLines = 1) }
+            Button({ playSaved(done, 0) }, Modifier.weight(1f), done.isNotEmpty(), colors = ButtonDefaults.buttonColors(Ink.Text, Ink.Back)) { app.bloodytube.ui.SpanishText("Play all", style = Type.Label, color = LocalContentColor.current, maxLines = 1) }
+            Button({ playSaved(done, 0, mixed = true) }, Modifier.weight(1f), done.isNotEmpty(), colors = ButtonDefaults.buttonColors(Ink.Chip, Ink.Text)) { app.bloodytube.ui.SpanishText("Shuffle", style = Type.Label, color = LocalContentColor.current, maxLines = 1) }
             if (failed.isNotEmpty()) Tap(Icons.Rounded.Refresh, "Try again what did not load") { Saves.againAll(failed) }
             Tap(Icons.Rounded.Delete, "Remove this playlist from the phone", tint = Ink.Dim) { asks = true }
         }
     }
     if (asks) AlertDialog(
-        { asks = false }, { TextButton({ asks = false; Saves.dropPack(p) }) { Text("Remove", style = Type.Label, color = Ink.Bright) } },
-        dismissButton = { TextButton({ asks = false }) { Text("Keep", style = Type.Label) } }, containerColor = Ink.Raised,
-        title = { Text("Remove this playlist?", style = Type.Title) },
-        text = { Text("Its downloads leave this phone. What you also downloaded by itself or in another playlist stays.", style = Type.Body) },
+        { asks = false }, { TextButton({ asks = false; Saves.dropPack(p) }) { app.bloodytube.ui.SpanishText("Remove", style = Type.Label, color = Ink.Bright) } },
+        dismissButton = { TextButton({ asks = false }) { app.bloodytube.ui.SpanishText("Keep", style = Type.Label) } }, containerColor = Ink.Raised,
+        title = { app.bloodytube.ui.SpanishText("Remove this playlist?", style = Type.Title) },
+        text = { app.bloodytube.ui.SpanishText("Its downloads leave this phone. What you also downloaded by itself or in another playlist stays.", style = Type.Body) },
     )
 }
 
@@ -191,8 +196,8 @@ private fun Head(icon: ImageVector, title: String, facts: String, coming: Int, d
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).background(Brush.linearGradient(listOf(Ink.Dried, Ink.Raised)), RoundedCornerShape(16.dp)).padding(16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Box(Modifier.size(52.dp).background(Ink.Blood, RoundedCornerShape(12.dp)), Alignment.Center) { Icon(icon, null, Modifier.size(28.dp), Color.White) }
         Column(Modifier.weight(1f)) {
-            Text(title, style = Type.Title)
-            Text(listOf(facts.takeIf { done }.orEmpty(), if (coming > 0) "$coming on the way" else "").filter { it.isNotEmpty() }.joinToString(" • "), style = Type.Small)
+            app.bloodytube.ui.SpanishText(title, style = Type.Title)
+            app.bloodytube.ui.SpanishText(listOf(facts.takeIf { done }.orEmpty(), if (coming > 0) "$coming on the way" else "").filter { it.isNotEmpty() }.joinToString(" • "), style = Type.Small)
         }
         if (done) Box(Modifier.size(48.dp).press("Play all", 0.92f, onPlay).background(Color.White, CircleShape), Alignment.Center) { Icon(Icons.Rounded.PlayArrow, "Play all", Modifier.size(30.dp), Color.Black) }
     }
@@ -213,11 +218,11 @@ private fun Coming(s: Saved, wide: Dp, tall: Dp) {
     Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = 16.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically) {
         Art(s.art, Modifier.size(wide, tall))
         Column(Modifier.weight(1f).padding(horizontal = 14.dp), Arrangement.spacedBy(5.dp)) {
-            Text(s.title, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (s.step == Step.Failed) Text(s.trouble.ifEmpty { "This did not load" }, style = Type.Small, color = Ink.Bright, maxLines = 2)
+            app.bloodytube.ui.SpanishText(s.title, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (s.step == Step.Failed) app.bloodytube.ui.SpanishText(s.trouble.ifEmpty { "This did not load" }, style = Type.Small, color = Ink.Bright, maxLines = 2)
             else {
                 RedLine(s.part)
-                Text(if (s.step == Step.Waiting) "Waiting" else if (s.size == 0L) "Starting" else "${sizeOf(s.got)} of ${sizeOf(s.size)}", style = Type.Small)
+                app.bloodytube.ui.SpanishText(if (s.step == Step.Waiting) "Waiting" else if (s.size == 0L) "Starting" else "${sizeOf(s.got)} of ${sizeOf(s.size)}", style = Type.Small)
             }
         }
         if (s.step == Step.Failed) Tap(Icons.Rounded.Refresh, "Try again") { Saves.again(s) }

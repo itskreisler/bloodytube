@@ -32,7 +32,7 @@ internal fun AccountButton(modifier: Modifier) {
     var open by remember { mutableStateOf(false) }
     // Right after signing in the account has no name yet; ask for it once.
     LaunchedEffect(who) { if (who == Who.Member(Profile())) Account.refresh() }
-    BarItem("You", false, modifier.clickable(null, null, onClickLabel = "Open your account", role = Role.Button) { open = true }) { ink ->
+    BarItem("You", false, modifier.clickable(null, null, onClickLabel = localizedLabel("Open your account"), role = Role.Button) { open = true }) { ink ->
         if (me != null) Face(me.photo, me.name, BAR_SIGN) else Icon(Icons.Outlined.AccountCircle, null, Modifier.size(BAR_SIGN), ink)
     }
     if (open) AccountSheet(who) { open = false }
@@ -65,8 +65,8 @@ private fun AccountSheet(who: Who, onGone: () -> Unit) {
 private fun Member(p: Profile) = Row(Modifier.fillMaxWidth().padding(20.dp, 4.dp, 20.dp, 16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
     if (p.name.isNotEmpty() || p.photo.isNotEmpty()) Face(p.photo, p.name, 56.dp)
     Column(Modifier.weight(1f)) {
-        Text(p.name.ifEmpty { "Signed in" }, style = Type.Title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (p.handle.isNotEmpty()) Text(p.handle, style = Type.Body, color = Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(p.name.ifEmpty { "Signed in" }, style = Type.Title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (p.handle.isNotEmpty()) app.bloodytube.ui.SpanishText(p.handle, style = Type.Body, color = Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -74,8 +74,8 @@ private fun Member(p: Profile) = Row(Modifier.fillMaxWidth().padding(20.dp, 4.dp
 private fun Guest() = Row(Modifier.fillMaxWidth().padding(24.dp, 4.dp, 20.dp, 20.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
     SideMark(Nav.side, 32.dp, drips = true)
     Column(Modifier.weight(1f)) {
-        Text("You are not signed in", style = Type.Head)
-        Text("Sign in to see your subscriptions, playlists and liked songs.", style = Type.Body, color = Ink.Dim)
+        app.bloodytube.ui.SpanishText("You are not signed in", style = Type.Head)
+        app.bloodytube.ui.SpanishText("Sign in to see your subscriptions, playlists and liked songs.", style = Type.Body, color = Ink.Dim)
     }
 }
 
@@ -88,10 +88,10 @@ private fun SignOut(onSure: () -> Unit) {
     var asking by remember { mutableStateOf(false) }
     if (!asking) return Line(Icons.AutoMirrored.Outlined.Logout, "Sign out") { asking = true }
     Column(Modifier.fillMaxWidth().padding(24.dp, 12.dp)) {
-        Text("Sign out of your Google account?", style = Type.Head)
+        app.bloodytube.ui.SpanishText("Sign out of your Google account?", style = Type.Head)
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.spacedBy(8.dp, Alignment.End)) {
-            TextButton({ asking = false }, Modifier.heightIn(min = 48.dp)) { Text("Cancel", style = Type.Label) }
-            Button(onSure, Modifier.heightIn(min = 48.dp)) { Text("Sign out", style = Type.Label) }
+            TextButton({ asking = false }, Modifier.heightIn(min = 48.dp)) { app.bloodytube.ui.SpanishText("Cancel", style = Type.Label) }
+            Button(onSure, Modifier.heightIn(min = 48.dp)) { app.bloodytube.ui.SpanishText("Sign out", style = Type.Label) }
         }
     }
 }
@@ -101,5 +101,5 @@ private fun Line(icon: ImageVector, label: String, onPress: () -> Unit) = Row(
     Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onPress).heightIn(min = 52.dp).padding(horizontal = 24.dp), Arrangement.spacedBy(20.dp), Alignment.CenterVertically,
 ) {
     Icon(icon, null, Modifier.size(24.dp), Ink.Text)
-    Text(label, style = Type.Body, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    app.bloodytube.ui.SpanishText(label, style = Type.Body, maxLines = 2, overflow = TextOverflow.Ellipsis)
 }

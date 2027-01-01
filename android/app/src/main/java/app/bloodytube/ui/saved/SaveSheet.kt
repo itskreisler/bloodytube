@@ -61,7 +61,7 @@ internal fun Saved?.sign(): ImageVector = when (this?.step) {
 
 internal fun sizeOf(bytes: Long): String = if (bytes >= 1_000_000_000) "%.1f GB".format(bytes / 1e9) else if (bytes >= 1_000_000) "${bytes / 1_000_000} MB" else "${(bytes / 1000).coerceAtLeast(1)} KB"
 
-internal fun tell(context: Context, text: String) = Toast.makeText(context.applicationContext, text, Toast.LENGTH_SHORT).show()
+internal fun tell(context: Context, text: String) = Toast.makeText(context.applicationContext, app.bloodytube.ui.localized(context, text), Toast.LENGTH_SHORT).show()
 
 /** Songs need no choice: they come in the best sound there is. */
 internal fun saveSongs(context: Context, some: List<Track>) {
@@ -89,7 +89,7 @@ internal fun SaveSheet(v: Video, onGone: () -> Unit) {
     fun then(act: () -> Unit) { act(); scope.launch { sheet.hide() }.invokeOnCompletion { onGone() } }
     ModalBottomSheet(onGone, sheetState = sheet, containerColor = Ink.Raised, contentColor = Ink.Text) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 12.dp)) {
-            Text(if (saved == null) "Download" else saved.title, Modifier.padding(horizontal = 24.dp), style = Type.Title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(if (saved == null) "Download" else saved.title, Modifier.padding(horizontal = 24.dp), style = Type.Title, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (saved != null) SavedLines(saved, ::then) else Sizes(v) { h -> then { Saves.video(v, h); tell(context, "Downloading in ${h}p") } }
         }
     }
@@ -98,7 +98,7 @@ internal fun SaveSheet(v: Video, onGone: () -> Unit) {
 @Composable
 private fun SavedLines(saved: Saved, then: (() -> Unit) -> Unit) {
     val done = saved.step == Step.Done
-    if (done) Text(factsOfSaved(saved), Modifier.padding(horizontal = 24.dp, vertical = 4.dp), style = Type.Small)
+    if (done) app.bloodytube.ui.SpanishText(factsOfSaved(saved), Modifier.padding(horizontal = 24.dp, vertical = 4.dp), style = Type.Small)
     Line(Icons.Rounded.Delete, if (done) "Remove from this phone" else "Cancel the download") { then { Saves.drop(saved) } }
 }
 
@@ -123,7 +123,7 @@ private fun Sizes(v: Video, onPick: (Int) -> Unit) {
         else -> {
             val all = found.heights.distinct().sortedDescending()
             val usual = all.firstOrNull { it <= Settings.tallest.value } ?: all.lastOrNull()
-            Text("${sizeOf(Saves.room)} free on this phone", Modifier.padding(horizontal = 24.dp, vertical = 4.dp), style = Type.Small)
+            app.bloodytube.ui.SpanishText("${sizeOf(Saves.room)} free on this phone", Modifier.padding(horizontal = 24.dp, vertical = 4.dp), style = Type.Small)
             all.forEach { h -> Line(Icons.Rounded.Download, "${h}p", if (h == usual) "Your usual quality" else if (h >= 1440) "Very large" else "") { onPick(h) } }
         }
     }
@@ -134,6 +134,6 @@ internal fun Line(icon: ImageVector, label: String, note: String = "", onPress: 
     Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onPress).heightIn(min = 52.dp).padding(horizontal = 24.dp), Arrangement.spacedBy(20.dp), Alignment.CenterVertically,
 ) {
     Icon(icon, null, Modifier.size(24.dp), Ink.Text)
-    Text(label, Modifier.weight(1f), style = Type.Body)
-    if (note.isNotEmpty()) Text(note, style = Type.Small)
+    app.bloodytube.ui.SpanishText(label, Modifier.weight(1f), style = Type.Body)
+    if (note.isNotEmpty()) app.bloodytube.ui.SpanishText(note, style = Type.Small)
 }

@@ -91,16 +91,16 @@ private fun Heading(visit: Visit) {
     Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
         Tap(Icons.Rounded.Close, "Close sign-in") { leave() }
         Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
-            Text("Sign in with Google", Modifier.semantics { heading() }, style = Type.Head)
+            app.bloodytube.ui.SpanishText("Sign in with Google", Modifier.semantics { heading() }, style = Type.Head)
             if (visit.host.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Lock, "Secure connection", Modifier.size(13.dp), Ink.Dim)
                 // The end of a host says whose it is, so that is what stays when it is too long.
-                Text(visit.host, style = Type.Small, maxLines = 1, overflow = TextOverflow.StartEllipsis)
+                app.bloodytube.ui.SpanishText(visit.host, style = Type.Small, maxLines = 1, overflow = TextOverflow.StartEllipsis)
             }
         }
     }
-    Text("Your password goes straight to Google. BloodyTube never sees it.", Modifier.padding(horizontal = 20.dp, vertical = 6.dp), style = Type.Small)
-    if (visit.refused.isNotEmpty()) Text("${visit.refused} is not part of signing in, so it was not opened.", Modifier.padding(horizontal = 20.dp, vertical = 6.dp), style = Type.Small, color = Ink.Bright)
+    app.bloodytube.ui.SpanishText("Your password goes straight to Google. BloodyTube never sees it.", Modifier.padding(horizontal = 20.dp, vertical = 6.dp), style = Type.Small)
+    if (visit.refused.isNotEmpty()) app.bloodytube.ui.SpanishText("${visit.refused} is not part of signing in, so it was not opened.", Modifier.padding(horizontal = 20.dp, vertical = 6.dp), style = Type.Small, color = Ink.Bright)
     Box(Modifier.fillMaxWidth().height(3.dp)) {
         if (visit.trouble == null && visit.progress < 1f) LinearProgressIndicator({ visit.progress }, Modifier.fillMaxSize(), color = Ink.Blood, trackColor = Ink.Line, gapSize = 0.dp, drawStopIndicator = {})
     }
@@ -125,7 +125,7 @@ private fun signedIn(app: Context, visit: Visit): Boolean {
     forgetVisit()
     afterwards.launch { Account.refresh() }
     leave()
-    Toast.makeText(app, "Signed in", Toast.LENGTH_SHORT).show()
+    Toast.makeText(app, app.bloodytube.ui.localized(app, "Signed in"), Toast.LENGTH_SHORT).show()
     return true
 }
 

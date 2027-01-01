@@ -67,7 +67,7 @@ private fun Shelves(feed: Feed<Card>?, state: LazyListState, pad: PaddingValues)
     val menu = songMenu()
 
     LazyColumn(Modifier.fillMaxSize(), state, pad) {
-        item("title", "title") { Text("Library", Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp).semantics { heading() }, style = Type.Huge) }
+        item("title", "title") { app.bloodytube.ui.SpanishText("Library", Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp).semantics { heading() }, style = Type.Huge) }
         if (kinds.size > 1) item("kinds", "kinds") {
             LazyRow(Modifier.padding(vertical = 6.dp), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(kinds, { it.name }) { Chip(it.name, it == on) { picked = if (it == on) null else it } }
@@ -88,20 +88,24 @@ private fun Shelves(feed: Feed<Card>?, state: LazyListState, pad: PaddingValues)
 }
 
 /** How many songs, and how long they last together. */
+@Composable
 internal fun timed(songs: List<Track>, more: Boolean = false): String {
     val time = app.bloodytube.ui.lasts(songs.sumOf { it.durationMs })
     if (songs.isEmpty()) return ""
-    return if (more) "${songs.size}+ songs" + if (time.isEmpty()) "" else " • $time so far" else counted(songs) + if (time.isEmpty()) "" else " • $time"
+    val context = LocalContext.current
+    return if (more) context.getString(app.bloodytube.R.string.more_songs_dynamic, songs.size) + if (time.isEmpty()) "" else " • $time so far" else counted(songs) + if (time.isEmpty()) "" else " • $time"
 }
 
-internal fun counted(songs: List<Track>) = when (songs.size) { 0 -> ""; 1 -> "1 song"; else -> "${songs.size} songs" }
+@Composable
+internal fun counted(songs: List<Track>): String =
+    if (songs.isEmpty()) "" else LocalContext.current.resources.getQuantityString(R.plurals.song_count, songs.size, songs.size)
 
 @Composable
 private fun Invite() {
     Column(Modifier.fillMaxWidth().padding(16.dp).background(Brush.linearGradient(listOf(Ink.Dried, Ink.Raised)), RoundedCornerShape(14.dp)).padding(18.dp)) {
-        Text("Bring your own music", style = Type.Head)
-        Text("Sign in to see your playlists, albums, artists and liked songs. Until then, songs you like and play are kept on this phone.", Modifier.padding(top = 4.dp, bottom = 12.dp), style = Type.Body, color = Ink.Dim)
-        Button({ Nav.go(Spot.SignIn) }, Modifier.heightIn(min = 48.dp)) { Text("Sign in", style = Type.Label) }
+        app.bloodytube.ui.SpanishText("Bring your own music", style = Type.Head)
+        app.bloodytube.ui.SpanishText("Sign in to see your playlists, albums, artists and liked songs. Until then, songs you like and play are kept on this phone.", Modifier.padding(top = 4.dp, bottom = 12.dp), style = Type.Body, color = Ink.Dim)
+        Button({ Nav.go(Spot.SignIn) }, Modifier.heightIn(min = 48.dp)) { app.bloodytube.ui.SpanishText("Sign in", style = Type.Label) }
     }
 }
 
@@ -115,8 +119,8 @@ private fun LikedRow(note: String) {
     Row(Modifier.fillMaxWidth().heightIn(min = 68.dp).press("Open") { Nav.go(Spot.LikedSongs) }.padding(horizontal = 16.dp, vertical = 4.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         LikedArt(56.dp)
         Column {
-            Text("Liked songs", style = Type.Label)
-            if (note.isNotEmpty()) Text(note, style = Type.Small)
+            app.bloodytube.ui.SpanishText("Liked songs", style = Type.Label)
+            if (note.isNotEmpty()) app.bloodytube.ui.SpanishText(note, style = Type.Small)
         }
     }
 }
@@ -128,8 +132,8 @@ private fun DownloadsRow() {
     Row(Modifier.fillMaxWidth().heightIn(min = 68.dp).press("Open") { Nav.open(Spot.Downloads) }.padding(horizontal = 16.dp, vertical = 4.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Box(Modifier.size(56.dp).background(Brush.linearGradient(listOf(Ink.Dried, Ink.Raised)), RoundedCornerShape(8.dp)), Alignment.Center) { Icon(Icons.Rounded.Download, null, Modifier.size(26.dp), Ink.Text) }
         Column {
-            Text("Downloads", style = Type.Label)
-            Text(if (n == 0) "Songs to play without internet" else if (n == 1) "1 song" else "$n songs", style = Type.Small)
+            app.bloodytube.ui.SpanishText("Downloads", style = Type.Label)
+            app.bloodytube.ui.SpanishText(if (n == 0) "Songs to play without internet" else if (n == 1) "1 song" else "$n songs", style = Type.Small)
         }
     }
 }
@@ -138,6 +142,6 @@ private fun DownloadsRow() {
 private fun SettingsRow() {
     Row(Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp).press("Open") { Nav.go(Spot.SettingsPage) }.padding(horizontal = 16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Box(Modifier.width(56.dp), Alignment.Center) { Icon(Icons.Rounded.Settings, null, Modifier.size(24.dp), Ink.Dim) }
-        Text("Settings", style = Type.Label)
+        app.bloodytube.ui.SpanishText("Settings", style = Type.Label)
     }
 }

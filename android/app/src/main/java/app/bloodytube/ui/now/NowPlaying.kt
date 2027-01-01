@@ -184,7 +184,7 @@ private fun rememberStage(now: Now, sheet: SheetPlace): PlacedStage {
 private fun Tabs(onTab: (SheetTab) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
         for (tab in SheetTab.entries) Box(Modifier.weight(1f).heightIn(min = 52.dp).clickable(role = Role.Tab) { onTab(tab) }, Alignment.Center) {
-            Text(tab.label, style = Type.Label, color = Ink.Dim, maxLines = 1)
+            app.bloodytube.ui.SpanishText(tab.label, style = Type.Label, color = Ink.Dim, maxLines = 1)
         }
     }
 }
@@ -237,15 +237,15 @@ private fun MiniRow(now: Now, item: Playing, spin: Spin, seen: Boolean) {
         else if (far < (-24).dp || (far < (-8).dp && speed < -1200f)) Nav.playerOpen = true
         y.back()
     })
-    Box(Modifier.fillMaxWidth().heightIn(min = MUSIC_MINI).clip(RoundedCornerShape(MINI_ROUND)).then(aside).then(down).clickable(onClickLabel = "Open the player") { Nav.playerOpen = true }) {
+    Box(Modifier.fillMaxWidth().heightIn(min = MUSIC_MINI).clip(RoundedCornerShape(MINI_ROUND)).then(aside).then(down).clickable(onClickLabel = localizedLabel("Open the player")) { Nav.playerOpen = true }) {
         Row(Modifier.fillMaxWidth().heightIn(min = MUSIC_MINI).graphicsLayer { translationY = y.far.coerceIn(0f, size.height) }.padding(start = 7.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             // Only the song moves with a sideways swipe; the buttons stay.
             Row(Modifier.weight(1f).graphicsLayer { translationX = x.far * 0.6f; alpha = 1f - (kotlin.math.abs(x.far) / size.width).coerceIn(0f, 0.8f) }, verticalAlignment = Alignment.CenterVertically) {
                 SmallDisc(item.art, spin, 36.dp)
                 Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-                    Text(item.title, style = Type.Label.copy(fontSize = 13.sp, lineHeight = 16.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    app.bloodytube.ui.SpanishText(item.title, style = Type.Label.copy(fontSize = 13.sp, lineHeight = 16.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     val under = now.trouble.ifEmpty { item.by }
-                    if (under.isNotEmpty()) Text(under, style = Type.Tiny, color = if (now.trouble.isEmpty()) Ink.Dim else Ink.Bright, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (under.isNotEmpty()) app.bloodytube.ui.SpanishText(under, style = Type.Tiny, color = if (now.trouble.isEmpty()) Ink.Dim else Ink.Bright, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             PlaySmall(now)

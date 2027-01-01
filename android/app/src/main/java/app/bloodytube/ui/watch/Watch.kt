@@ -210,14 +210,14 @@ fun TubeMini(modifier: Modifier = Modifier) {
                     else -> { if (drag < -far) Nav.playerOpen = true; settling = scope.launch { animate(drag, 0f) { v, _ -> drag = v } } }
                 }
             })
-            .clickable(onClickLabel = "Open the video", role = Role.Button) { Nav.playerOpen = true },
+            .clickable(onClickLabel = localizedLabel("Open the video"), role = Role.Button) { Nav.playerOpen = true },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Picture(now, RANK_MINI, Modifier.size(114.dp, 64.dp))
         Column(Modifier.weight(1f).padding(horizontal = 12.dp), Arrangement.spacedBy(1.dp)) {
-            Text(item.title, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (now.trouble.isNotEmpty()) Text(now.trouble, style = Type.Small, color = Ink.Bright, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            else if (item.by.isNotEmpty()) Text(item.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(item.title, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (now.trouble.isNotEmpty()) app.bloodytube.ui.SpanishText(now.trouble, style = Type.Small, color = Ink.Bright, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            else if (item.by.isNotEmpty()) app.bloodytube.ui.SpanishText(item.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (now.waiting) Box(Modifier.size(48.dp), Alignment.Center) { CircularProgressIndicator(Modifier.size(22.dp), Ink.Text, 2.dp) }
         else Tap(if (now.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (now.playing) "Pause" else "Play", size = 28.dp) { Play.toggle() }

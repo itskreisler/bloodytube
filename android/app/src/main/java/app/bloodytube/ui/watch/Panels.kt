@@ -53,7 +53,7 @@ internal fun Panel(title: String, onClose: () -> Unit, content: @Composable (roo
         Column(Modifier.fillMaxWidth().height(head).meltOver(blood, 25.dp, MELT).then(if (drawer) Modifier else Modifier.pullToClose(onClose))) {
             if (drawer) Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 9.dp).size(36.dp, 4.dp).background(Color.White.copy(alpha = 0.6f), CircleShape))
             Row(Modifier.fillMaxWidth().weight(1f).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f), style = Type.Title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(title, Modifier.weight(1f), style = Type.Title, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Tap(Icons.Rounded.Close, "Close", onPress = onClose)
             }
         }
@@ -63,10 +63,10 @@ internal fun Panel(title: String, onClose: () -> Unit, content: @Composable (roo
 @Composable
 internal fun AboutPanel(watch: Watch, title: String, onClose: () -> Unit) = Panel("Description", onClose) { room ->
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(room).padding(16.dp), Arrangement.spacedBy(14.dp)) {
-        Text(title, style = Type.Title)
+        app.bloodytube.ui.SpanishText(title, style = Type.Title)
         val facts = listOfNotNull(watch.likes.takeIf { hasNumber(it) }?.let { "$it likes" }, watch.views.ifEmpty { null }, watch.`when`.ifEmpty { null })
-        if (facts.isNotEmpty()) Text(facts.joinToString(" • "), style = Type.Label, color = Ink.Dim)
-        if (watch.video.about.isNotBlank()) Text(linked(watch.video.about), style = Type.Body) else Text("No description", style = Type.Body, color = Ink.Dim)
+        if (facts.isNotEmpty()) app.bloodytube.ui.SpanishText(facts.joinToString(" • "), style = Type.Label, color = Ink.Dim)
+        if (watch.video.about.isNotBlank()) app.bloodytube.ui.SpanishText(linked(watch.video.about), style = Type.Body) else app.bloodytube.ui.SpanishText("No description", style = Type.Body, color = Ink.Dim)
     }
 }
 
@@ -103,7 +103,7 @@ private fun MoreRemarks(talk: TalkHeld, asButton: Boolean = false) {
     if (!asButton) LaunchedEffect(talk, talk.next) { talk.more() }
     when {
         talk.trouble.isNotEmpty() -> Notice(talk.trouble, action = "Try again") { scope.launch { talk.more() } }
-        asButton && !busy -> Text("Show more replies", Modifier.fillMaxWidth().clickable(role = Role.Button) { busy = true; scope.launch { try { talk.more() } finally { busy = false } } }.padding(start = 60.dp, top = 15.dp, bottom = 15.dp), style = Type.Label, color = Ink.Bright)
+        asButton && !busy -> app.bloodytube.ui.SpanishText("Show more replies", Modifier.fillMaxWidth().clickable(role = Role.Button) { busy = true; scope.launch { try { talk.more() } finally { busy = false } } }.padding(start = 60.dp, top = 15.dp, bottom = 15.dp), style = Type.Label, color = Ink.Bright)
         else -> Waiting()
     }
 }
@@ -117,15 +117,15 @@ private fun RemarkRow(r: Remark, open: Boolean, modifier: Modifier = Modifier, s
         Column(Modifier.weight(1f)) {
             if (r.pinned.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.PushPin, null, Modifier.size(13.dp), Ink.Faint)
-                Text(r.pinned, Modifier.padding(start = 4.dp), style = Type.Tiny, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(r.pinned, Modifier.padding(start = 4.dp), style = Type.Tiny, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(listOf(r.by, r.`when`).filter { it.isNotEmpty() }.joinToString(" • "), style = Type.Small, color = if (r.maker) Ink.Bright else Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(linked(r.text), Modifier.padding(top = 3.dp), style = Type.Body, maxLines = if (whole) Int.MAX_VALUE else 4, overflow = TextOverflow.Ellipsis, onTextLayout = { if (it.hasVisualOverflow) long = true })
+            app.bloodytube.ui.SpanishText(listOf(r.by, r.`when`).filter { it.isNotEmpty() }.joinToString(" • "), style = Type.Small, color = if (r.maker) Ink.Bright else Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(linked(r.text), Modifier.padding(top = 3.dp), style = Type.Body, maxLines = if (whole) Int.MAX_VALUE else 4, overflow = TextOverflow.Ellipsis, onTextLayout = { if (it.hasVisualOverflow) long = true })
             if (long) Words(if (whole) "Show less" else "Read more", Ink.Dim) { whole = !whole }
             Row(Modifier.heightIn(min = 30.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
                 if (hasNumber(r.likes)) {
                     Icon(Icons.Outlined.ThumbUp, "Likes", Modifier.size(14.dp), Ink.Dim)
-                    Text(r.likes, style = Type.Small)
+                    app.bloodytube.ui.SpanishText(r.likes, style = Type.Small)
                 }
                 if (r.loved) Icon(Icons.Rounded.Favorite, "Liked by the channel", Modifier.padding(start = 8.dp).size(14.dp), Ink.Blood)
             }
@@ -134,11 +134,17 @@ private fun RemarkRow(r: Remark, open: Boolean, modifier: Modifier = Modifier, s
     }
 }
 
-private fun repliesName(count: String) = when { !hasNumber(count) -> "Show replies"; count == "1" -> "1 reply"; count.any { it.isLetter() && it.isLowerCase() } -> count; else -> "$count replies" }
+@Composable
+private fun repliesName(count: String): String {
+    if (!hasNumber(count)) return app.bloodytube.ui.localizedLabel("Show replies")
+    if (count.any { it.isLetter() && it.isLowerCase() }) return count
+    val number = count.toIntOrNull() ?: return count
+    return LocalContext.current.resources.getQuantityString(app.bloodytube.R.plurals.reply_count, number, number)
+}
 
 @Composable
 private fun Words(text: String, color: Color, onPress: () -> Unit) {
-    Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onPress).padding(end = 16.dp), Alignment.CenterStart) { Text(text, style = Type.Label, color = color) }
+    Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onPress).padding(end = 16.dp), Alignment.CenterStart) { app.bloodytube.ui.SpanishText(text, style = Type.Label, color = color) }
 }
 
 private val address = Regex("https?://\\S+")
@@ -172,4 +178,4 @@ private fun openWeb(context: Context, url: String) {
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)) }.onFailure { tell(context, "Nothing on this phone opens that link") }
 }
 
-internal fun tell(context: Context, words: String) = Toast.makeText(context, words, Toast.LENGTH_SHORT).show()
+internal fun tell(context: Context, words: String) = Toast.makeText(context, app.bloodytube.ui.localized(context, words), Toast.LENGTH_SHORT).show()

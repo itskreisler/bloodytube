@@ -198,7 +198,8 @@ private fun Touch(now: Now, mine: Boolean, hold: Hold, onTwice: () -> Unit) {
             onPress = { try { tryAwaitRelease() } finally { if (hold.fast) { hold.fast = false; Play.speed(before) } } },
         ) { stopped = Play.now.value.playing; Play.toggle() }
     }
-    Box(Modifier.fillMaxSize().then(touch).semantics { onClick(if (now.playing) "Pause" else "Play") { Play.toggle(); true } }, Alignment.Center) {
+    val playLabel = localizedLabel(if (now.playing) "Pause" else "Play")
+    Box(Modifier.fillMaxSize().then(touch).semantics { onClick(playLabel) { Play.toggle(); true } }, Alignment.Center) {
         AnimatedVisibility(mine && !now.playing && !now.waiting && now.trouble.isEmpty() && stopped && !hold.seeking, enter = fadeIn() + scaleIn(initialScale = 1.4f), exit = fadeOut()) {
             Box(Modifier.size(76.dp).background(Color.Black.copy(alpha = 0.45f), CircleShape), Alignment.Center) { Icon(Icons.Rounded.PlayArrow, null, Modifier.size(46.dp), Color.White) }
         }
@@ -209,7 +210,7 @@ private fun Touch(now: Now, mine: Boolean, hold: Hold, onTwice: () -> Unit) {
 @Composable
 private fun FastSign(modifier: Modifier) {
     Row(modifier.statusBarsPadding().padding(top = BAR_TOP + 8.dp).pane(18.dp).padding(horizontal = 14.dp, vertical = 7.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
-        Text("2x", style = Type.Label, color = Color.White)
+        app.bloodytube.ui.SpanishText("2x", style = Type.Label, color = Color.White)
         Icon(Icons.Rounded.FastForward, null, Modifier.size(18.dp), Color.White)
     }
 }
@@ -222,22 +223,22 @@ private fun About(v: Video, watch: Watch?, trouble: String, modifier: Modifier, 
     val by = v.by.ifEmpty { watch?.video?.by.orEmpty() }
     val byId = v.byId.ifEmpty { watch?.video?.byId.orEmpty() }
     Column(modifier.padding(bottom = 10.dp), Arrangement.spacedBy(6.dp)) {
-        if (trouble.isNotEmpty()) Text(trouble, style = Type.Label.onPicture())
+        if (trouble.isNotEmpty()) app.bloodytube.ui.SpanishText(trouble, style = Type.Label.onPicture())
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            val open = if (byId.isEmpty()) Modifier else Modifier.clickable(onClickLabel = "Open the channel", role = Role.Button) { Nav.go(Spot.Channel(byId, by)) }
+            val open = if (byId.isEmpty()) Modifier else Modifier.clickable(onClickLabel = localizedLabel("Open the channel"), role = Role.Button) { Nav.go(Spot.Channel(byId, by)) }
             Row(open.weight(1f, false).heightIn(min = 48.dp), Arrangement.spacedBy(9.dp), Alignment.CenterVertically) {
                 Face(watch?.video?.face.orEmpty().ifEmpty { v.face }, by, 34.dp)
-                Text(by, style = Type.Label.onPicture(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(by, style = Type.Label.onPicture(), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (watch != null && watch.video.byId.isNotEmpty()) FollowButton(watch)
         }
-        Column(Modifier.fillMaxWidth().clickable(null, null, watch != null, "Read the description", Role.Button, onMore), Arrangement.spacedBy(3.dp)) {
-            Text(v.title.ifEmpty { watch?.video?.title.orEmpty() }, style = Type.Body.onPicture(), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Column(Modifier.fillMaxWidth().clickable(null, null, watch != null, localizedLabel("Read the description"), Role.Button, onMore), Arrangement.spacedBy(3.dp)) {
+            app.bloodytube.ui.SpanishText(v.title.ifEmpty { watch?.video?.title.orEmpty() }, style = Type.Body.onPicture(), maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (watch != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 val told = watch.video.about.lineSequence().firstOrNull { it.isNotBlank() }?.trim()?.takeIf { it != watch.video.title }
                 val facts = listOf(watch.views, watch.`when`).filter { it.isNotEmpty() }.joinToString(" • ")
-                Text(told ?: facts, Modifier.weight(1f, false), style = Type.Small.onPicture(), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("...more", style = Type.Small.onPicture().copy(fontWeight = FontWeight.SemiBold))
+                app.bloodytube.ui.SpanishText(told ?: facts, Modifier.weight(1f, false), style = Type.Small.onPicture(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText("...more", style = Type.Small.onPicture().copy(fontWeight = FontWeight.SemiBold))
             }
         }
     }
@@ -262,13 +263,14 @@ private fun Buttons(item: Playing, held: WatchHeld, onTell: () -> Unit, onTalk: 
 private fun SideButton(icon: ImageVector, label: String, tint: Color = Color.White, onPress: () -> Unit) {
     Column(Modifier.widthIn(min = 56.dp).heightIn(min = 52.dp).press(sink = 0.9f, onPress = onPress), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
         Box(Modifier.size(46.dp).background(Color.Black.copy(alpha = 0.5f), CircleShape), Alignment.Center) { Icon(icon, null, Modifier.size(24.dp), tint) }
-        Text(label, style = Type.Tiny.onPicture(), maxLines = 1, softWrap = false)
+        app.bloodytube.ui.SpanishText(label, style = Type.Tiny.onPicture(), maxLines = 1, softWrap = false)
     }
 }
 
 /** How far the Short is. A finger on it moves the Short to another place. */
 @Composable
 private fun Line(now: Now, hold: Hold, modifier: Modifier) {
+    val placeLabel = localizedLabel("Place in the Short")
     val place = rememberPlace(now.playing, 250)
     val length by rememberUpdatedState(now.durationMs)
     var to by remember { mutableFloatStateOf(0f) }
@@ -277,11 +279,11 @@ private fun Line(now: Now, hold: Hold, modifier: Modifier) {
     fun part() = if (hold.seeking) to else if (length > 0) (place.at.toFloat() / length).coerceIn(0f, 1f) else 0f
     fun land() { if (length > 0) Play.seek((to * length).toLong()); place.at = (to * length).toLong(); hold.seeking = false }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (hold.seeking) Text("${clock((to * length).toLong())} / ${clock(length)}", Modifier.padding(bottom = 6.dp), style = Type.Title.onPicture())
+        if (hold.seeking) app.bloodytube.ui.SpanishText("${clock((to * length).toLong())} / ${clock(length)}", Modifier.padding(bottom = 6.dp), style = Type.Title.onPicture())
         Box(
             Modifier.fillMaxWidth().height(28.dp)
                 .semantics {
-                    contentDescription = "Place in the Short"
+                    contentDescription = placeLabel
                     progressBarRangeInfo = ProgressBarRangeInfo(part(), 0f..1f)
                     setProgress { to = it.coerceIn(0f, 1f); land(); true }
                 }

@@ -128,8 +128,8 @@ internal fun NowSheet(now: Now, item: Playing, place: SheetPlace) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Art(item.art, Modifier.size(40.dp), RoundedCornerShape(6.dp))
                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                    Text(item.title, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (item.by.isNotEmpty()) Text(item.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    app.bloodytube.ui.SpanishText(item.title, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (item.by.isNotEmpty()) app.bloodytube.ui.SpanishText(item.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 PlaySmall(now)
                 Tap(Icons.Rounded.KeyboardArrowDown, "Close") { scope.launch { place.close() } }
@@ -156,6 +156,6 @@ internal fun SidePart(now: Now, item: Playing, modifier: Modifier) {
 private fun SheetTabButton(tab: SheetTab, on: Boolean, modifier: Modifier, onPress: () -> Unit) {
     val line = Modifier.drawBehind { val h = 2.dp.toPx(); drawRect(if (on) Ink.Bright else Ink.Line, Offset(0f, size.height - h), Size(size.width, h)) }
     Box(modifier.heightIn(min = 48.dp).semantics { selected = on }.clickable(role = Role.Tab, onClick = onPress).then(line), Alignment.Center) {
-        Text(tab.label, style = Type.Label, color = if (on) Ink.Text else Ink.Dim, maxLines = 1)
+        app.bloodytube.ui.SpanishText(tab.label, style = Type.Label, color = if (on) Ink.Text else Ink.Dim, maxLines = 1)
     }
 }

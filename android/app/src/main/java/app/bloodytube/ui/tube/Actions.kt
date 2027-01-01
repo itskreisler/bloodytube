@@ -42,7 +42,7 @@ import kotlinx.coroutines.launch
 /** Likes and subscriptions finish even when the page that asked is gone. */
 private val doing = MainScope()
 
-private fun tell(context: Context, text: String) = Toast.makeText(context.applicationContext, text, Toast.LENGTH_SHORT).show()
+private fun tell(context: Context, text: String) = Toast.makeText(context.applicationContext, app.bloodytube.ui.localized(context, text), Toast.LENGTH_SHORT).show()
 
 /** Shows [now] at once, asks YouTube, and goes back to [before] if that fails. */
 private fun attempt(context: Context, now: () -> Unit, before: () -> Unit, after: () -> Unit = {}, ask: suspend () -> Unit) {
@@ -125,8 +125,8 @@ fun MenuLine(icon: ImageVector, text: String, note: String = "", onPress: () -> 
     Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onPress).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 8.dp), Arrangement.spacedBy(20.dp), Alignment.CenterVertically) {
         Icon(icon, null, Modifier.size(24.dp), Ink.Text)
         Column(Modifier.weight(1f)) {
-            Text(text, style = Type.Body, maxLines = 2)
-            if (note.isNotEmpty()) Text(note, style = Type.Small, maxLines = 1)
+            app.bloodytube.ui.SpanishText(text, style = Type.Body, maxLines = 2)
+            if (note.isNotEmpty()) app.bloodytube.ui.SpanishText(note, style = Type.Small, maxLines = 1)
         }
     }
 }

@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -81,7 +82,7 @@ fun Art(url: String, modifier: Modifier = Modifier, shape: Shape = RoundedCorner
 @Composable
 fun Face(url: String, name: String, size: Dp, modifier: Modifier = Modifier) {
     Box(modifier.size(size).clip(CircleShape).background(Ink.Dried), Alignment.Center) {
-        Text(name.take(1).uppercase(), style = Type.Label.copy(fontSize = (size.value * 0.42f).sp))
+        app.bloodytube.ui.SpanishText(name.take(1).uppercase(), style = Type.Label.copy(fontSize = (size.value * 0.42f).sp))
         if (url.isNotEmpty()) AsyncImage(url, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
     }
 }
@@ -92,19 +93,19 @@ fun Modifier.press(says: String? = null, sink: Float = 0.97f, onPress: () -> Uni
     val touch = remember { MutableInteractionSource() }
     val down by touch.collectIsPressedAsState()
     val at by animateFloatAsState(if (down) sink else 1f, label = "press")
-    return this.scale(at).clickable(touch, null, onClickLabel = says, role = Role.Button, onClick = onPress)
+    return this.scale(at).clickable(touch, null, onClickLabel = says?.let { localizedLabel(it) }, role = Role.Button, onClick = onPress)
 }
 
 /** An icon with a 48dp touch area. [says] is read aloud and must not be empty. */
 @Composable
 fun Tap(icon: ImageVector, says: String, modifier: Modifier = Modifier, size: Dp = 24.dp, tint: Color = Ink.Text, onPress: () -> Unit) {
-    IconButton(onPress, modifier.size(48.dp)) { Icon(icon, says, Modifier.size(size), tint) }
+    IconButton(onPress, modifier.size(48.dp)) { Icon(icon, localizedLabel(says), Modifier.size(size), tint) }
 }
 
 @Composable
 fun Chip(label: String, on: Boolean, onPress: () -> Unit) {
     Box(Modifier.height(34.dp).clip(RoundedCornerShape(9.dp)).background(if (on) Ink.Text else Ink.Chip).clickable(role = Role.Tab, onClick = onPress).padding(horizontal = 13.dp), Alignment.Center) {
-        Text(label, style = Type.Label, color = if (on) Ink.Back else Ink.Text, maxLines = 1)
+        app.bloodytube.ui.SpanishText(label, style = Type.Label, color = if (on) Ink.Back else Ink.Text, maxLines = 1)
     }
 }
 
@@ -116,23 +117,31 @@ fun Waiting(modifier: Modifier = Modifier) { Box(modifier.fillMaxWidth().padding
 @Composable
 private fun ToDownloads() {
     val all by Saves.all.collectAsState()
-    if (Nav.here != Spot.Downloads && all.any { it.side == Nav.side && it.step == Step.Done }) TextButton({ Nav.playerOpen = false; Nav.open(Spot.Downloads) }) { Text("Open your downloads", style = Type.Label) }
+    if (Nav.here != Spot.Downloads && all.any { it.side == Nav.side && it.step == Step.Done }) TextButton({ Nav.playerOpen = false; Nav.open(Spot.Downloads) }) { app.bloodytube.ui.SpanishText("Open your downloads", style = Type.Label) }
 }
 
 @Composable
 fun Notice(title: String, note: String = "", action: String = "", modifier: Modifier = Modifier, onAction: () -> Unit = {}) {
     Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
-        Text(title, style = Type.Head, textAlign = TextAlign.Center)
-        if (note.isNotEmpty()) Text(note, style = Type.Body, color = Ink.Dim, textAlign = TextAlign.Center)
-        if (action.isNotEmpty()) Button(onAction, Modifier.padding(top = 8.dp)) { Text(action, style = Type.Label) }
+        app.bloodytube.ui.SpanishText(title, style = Type.Head, textAlign = TextAlign.Center)
+        if (note.isNotEmpty()) app.bloodytube.ui.SpanishText(note, style = Type.Body, color = Ink.Dim, textAlign = TextAlign.Center)
+        if (action.isNotEmpty()) Button(onAction, Modifier.padding(top = 8.dp)) { app.bloodytube.ui.SpanishText(action, style = Type.Label) }
         if (OFFLINE in title || OFFLINE in note) ToDownloads()
     }
 }
 
 /** How long a whole list lasts: "1 hr 23 min". */
+@Composable
 fun lasts(ms: Long): String {
+    val resources = LocalContext.current.resources
     val m = (ms + 30_000) / 60_000
-    return if (ms <= 0) "" else if (m < 1) "${ms / 1000} sec" else if (m < 60) "$m min" else if (m % 60 == 0L) "${m / 60} hr" else "${m / 60} hr ${m % 60} min"
+    return when {
+        ms <= 0 -> ""
+        m < 1 -> resources.getQuantityString(R.plurals.second_short_count, (ms / 1000).toInt(), (ms / 1000).toInt())
+        m < 60 -> resources.getQuantityString(R.plurals.minute_short_count, m.toInt(), m.toInt())
+        m % 60 == 0L -> resources.getQuantityString(R.plurals.hour_count, (m / 60).toInt(), (m / 60).toInt())
+        else -> androidx.compose.ui.res.stringResource(R.string.duration_hours_minutes, (m / 60).toInt(), (m % 60).toInt())
+    }
 }
 
 fun clock(ms: Long): String {

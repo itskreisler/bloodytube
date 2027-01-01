@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.bloodytube.BuildConfig
+import app.bloodytube.R
 import app.bloodytube.data.Account
 import app.bloodytube.data.Keep
 import app.bloodytube.data.Setting
@@ -54,7 +55,7 @@ fun SettingsScreen(pad: PaddingValues) {
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Tap(Icons.AutoMirrored.Rounded.ArrowBack, "Back") { Nav.back() }
-            Text("Settings", Modifier.padding(start = 8.dp).semantics { heading() }, style = Type.Title)
+            app.bloodytube.ui.SpanishText("Settings", Modifier.padding(start = 8.dp).semantics { heading() }, style = Type.Title)
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pad) {
             item("account", "section") { Section("Account"); AccountRows { asking = Asking.SignOut } }
@@ -106,8 +107,8 @@ private fun AccountRows(onSignOut: () -> Unit) {
             Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 20.dp, vertical = 10.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
                 Face(w.profile.photo, w.profile.name, 44.dp)
                 Column(Modifier.weight(1f)) {
-                    Text(w.profile.name.ifEmpty { "Signed in with Google" }, style = Type.Head, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (w.profile.handle.isNotEmpty()) Text(w.profile.handle, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    app.bloodytube.ui.SpanishText(w.profile.name.ifEmpty { "Signed in with Google" }, style = Type.Head, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (w.profile.handle.isNotEmpty()) app.bloodytube.ui.SpanishText(w.profile.handle, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             PlainRow("Sign out", onPress = onSignOut)
@@ -128,8 +129,8 @@ private fun PipRefused() {
     }
     if (!refused) return
     Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
-        Text("Your phone does not allow picture-in-picture for BloodyTube.", style = Type.Body, color = Ink.Bright)
-        TextButton({ openPipSettings(context) }, Modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(0.dp)) { Text("Open phone settings", style = Type.Label) }
+        app.bloodytube.ui.SpanishText("Your phone does not allow picture-in-picture for BloodyTube.", style = Type.Body, color = Ink.Bright)
+        TextButton({ openPipSettings(context) }, Modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(0.dp)) { app.bloodytube.ui.SpanishText("Open phone settings", style = Type.Label) }
     }
 }
 
@@ -160,7 +161,7 @@ private fun QualitySheet(onClose: () -> Unit) {
                     Arrangement.spacedBy(16.dp), Alignment.CenterVertically,
                 ) {
                     RadioButton(height == tallest, null)
-                    Text("${height}p", style = Type.Head)
+                    app.bloodytube.ui.SpanishText("${height}p", style = Type.Head)
                 }
             }
         }
@@ -177,7 +178,12 @@ private fun HistoryRow(onClear: () -> Unit) {
     if (parts.isEmpty()) PlainRow("History on this phone", "Nothing here") else PlainRow("Clear history on this phone", parts.joinToString(" and "), onPress = onClear)
 }
 
-private fun count(n: Int, what: String) = if (n == 0) null else "$n $what" + if (n == 1) "" else "s"
+@Composable
+private fun count(n: Int, what: String): String? {
+    if (n == 0) return null
+    val plural = when (what) { "video" -> R.plurals.video_count; else -> R.plurals.song_count }
+    return LocalContext.current.resources.getQuantityString(plural, n, n)
+}
 
 @Composable
 private fun PictureCacheRow() {
@@ -218,11 +224,11 @@ private fun LicencesSheet(onClose: () -> Unit) {
         LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
             item("libraries", "title") {
                 SheetTitle("Licences", "AndroidX (with Jetpack Compose), Media3 and Coil are used under the Apache License 2.0.")
-                TextButton({ runCatching { web.openUri(APACHE) } }, Modifier.padding(horizontal = 8.dp).heightIn(min = 48.dp)) { Text("Read the Apache License 2.0", style = Type.Label) }
+                TextButton({ runCatching { web.openUri(APACHE) } }, Modifier.padding(horizontal = 8.dp).heightIn(min = 48.dp)) { app.bloodytube.ui.SpanishText("Read the Apache License 2.0", style = Type.Label) }
             }
             items(texts, { it.first }, { "licence" }) { (name, text) ->
-                Text(name, Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 6.dp).semantics { heading() }, style = Type.Head)
-                Text(text, Modifier.padding(horizontal = 20.dp), style = Type.Small)
+                app.bloodytube.ui.SpanishText(name, Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 6.dp).semantics { heading() }, style = Type.Head)
+                app.bloodytube.ui.SpanishText(text, Modifier.padding(horizontal = 20.dp), style = Type.Small)
             }
         }
     }
@@ -235,13 +241,13 @@ private fun licences(context: Context) = context.assets.list("licenses").orEmpty
 // Pieces
 
 @Composable
-private fun Section(name: String) = Text(name, Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 6.dp).semantics { heading() }, style = Type.Label, color = Ink.Bright)
+private fun Section(name: String) = app.bloodytube.ui.SpanishText(name, Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 6.dp).semantics { heading() }, style = Type.Label, color = Ink.Bright)
 
 @Composable
 private fun RowWords(title: String, note: String, modifier: Modifier = Modifier) {
     Column(modifier, Arrangement.spacedBy(2.dp)) {
-        Text(title, style = Type.Head)
-        if (note.isNotEmpty()) Text(note, style = Type.Body, color = Ink.Dim)
+        app.bloodytube.ui.SpanishText(title, style = Type.Head)
+        if (note.isNotEmpty()) app.bloodytube.ui.SpanishText(note, style = Type.Body, color = Ink.Dim)
     }
 }
 
@@ -266,14 +272,14 @@ private fun SwitchRow(title: String, note: String, setting: Setting<Boolean>) {
 
 @Composable
 private fun SheetTitle(title: String, note: String) = Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp), Arrangement.spacedBy(4.dp)) {
-    Text(title, Modifier.semantics { heading() }, style = Type.Title)
-    Text(note, style = Type.Body, color = Ink.Dim)
+    app.bloodytube.ui.SpanishText(title, Modifier.semantics { heading() }, style = Type.Title)
+    app.bloodytube.ui.SpanishText(note, style = Type.Body, color = Ink.Dim)
 }
 
 @Composable
 private fun Confirm(title: String, note: String, action: String, onClose: () -> Unit, onYes: () -> Unit) = AlertDialog(
     onDismissRequest = onClose, containerColor = Ink.Raised,
-    title = { Text(title, style = Type.Title) }, text = { Text(note, style = Type.Body, color = Ink.Dim) },
-    confirmButton = { TextButton({ onYes(); onClose() }) { Text(action, style = Type.Label, color = Ink.Bright) } },
-    dismissButton = { TextButton(onClose) { Text("Cancel", style = Type.Label) } },
+    title = { app.bloodytube.ui.SpanishText(title, style = Type.Title) }, text = { app.bloodytube.ui.SpanishText(note, style = Type.Body, color = Ink.Dim) },
+    confirmButton = { TextButton({ onYes(); onClose() }) { app.bloodytube.ui.SpanishText(action, style = Type.Label, color = Ink.Bright) } },
+    dismissButton = { TextButton(onClose) { app.bloodytube.ui.SpanishText("Cancel", style = Type.Label) } },
 )

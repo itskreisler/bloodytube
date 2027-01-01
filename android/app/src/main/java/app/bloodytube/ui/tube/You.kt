@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import app.bloodytube.data.Account
 import app.bloodytube.data.Keep
 import app.bloodytube.data.Who
@@ -60,8 +61,8 @@ private fun Myself(me: Profile) {
     Row(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
         if (me.name.isEmpty() && me.photo.isEmpty()) Icon(Icons.Rounded.AccountCircle, null, Modifier.size(72.dp), Ink.Faint) else Face(me.photo, me.name, 72.dp)
         Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
-            Text(me.name.ifEmpty { "Signed in" }, style = Type.Huge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (me.handle.isNotEmpty()) Text(me.handle, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(me.name.ifEmpty { "Signed in" }, style = Type.Huge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (me.handle.isNotEmpty()) app.bloodytube.ui.SpanishText(me.handle, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -69,17 +70,17 @@ private fun Myself(me: Profile) {
 @Composable
 private fun Stranger() {
     Column(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(12.dp)) {
-        Text("Make it yours", style = Type.Huge)
-        Text("Sign in with Google to see your subscriptions, playlists and history here.", style = Type.Body, color = Ink.Dim)
-        Button({ Nav.go(Spot.SignIn) }) { Text("Sign in", style = Type.Label) }
+        app.bloodytube.ui.SpanishText("Make it yours", style = Type.Huge)
+        app.bloodytube.ui.SpanishText("Sign in with Google to see your subscriptions, playlists and history here.", style = Type.Body, color = Ink.Dim)
+        Button({ Nav.go(Spot.SignIn) }) { app.bloodytube.ui.SpanishText("Sign in", style = Type.Label) }
     }
 }
 
 @Composable
 private fun Title(text: String, onAll: (() -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, Modifier.weight(1f).semantics { heading() }, style = Type.Title)
-        if (onAll != null) TextButton(onAll) { Text("View all", style = Type.Label, color = Ink.Bright) }
+        app.bloodytube.ui.SpanishText(text, Modifier.weight(1f).semantics { heading() }, style = Type.Title)
+        if (onAll != null) TextButton(onAll) { app.bloodytube.ui.SpanishText("View all", style = Type.Label, color = Ink.Bright) }
     }
 }
 
@@ -115,7 +116,7 @@ private fun HistoryRow(all: List<Video>, onMenu: (Video) -> Unit, empty: @Compos
 }
 
 @Composable
-private fun Quiet(text: String) = Text(text, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = Type.Body, color = Ink.Dim)
+private fun Quiet(text: String) = app.bloodytube.ui.SpanishText(text, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = Type.Body, color = Ink.Dim)
 
 @Composable
 private fun MemberLists() {
@@ -138,18 +139,23 @@ private fun GuestLists() {
     val liked by Keep.likedVideos.collectAsState()
     Column(Modifier.padding(top = 16.dp)) {
         Title("Playlists")
-        LikedLine(videosIn(liked.size))
+        LikedLine(videosIn(LocalContext.current, liked.size))
     }
 }
 
 @Composable
 private fun DownloadsLine() {
     val all by Saves.all.collectAsState()
-    Column(Modifier.padding(top = 16.dp)) { MenuLine(Icons.Rounded.Download, "Downloads", videosIn(all.count { it.side == Side.Tube && it.step == Step.Done })) { Nav.open(Spot.Downloads) } }
+    val context = LocalContext.current
+    Column(Modifier.padding(top = 16.dp)) { MenuLine(Icons.Rounded.Download, "Downloads", videosIn(context, all.count { it.side == Side.Tube && it.step == Step.Done })) { Nav.open(Spot.Downloads) } }
 }
 
 @Composable
 private fun LikedLine(note: String = "") = MenuLine(Icons.Outlined.ThumbUp, "Liked videos", note) { Nav.go(Spot.VideoList("LL", "Liked videos")) }
 
 /** "12 videos"; [more] when the list goes on past those loaded. */
-fun videosIn(n: Int, more: Boolean = false): String = when { more -> "$n+ videos"; n == 1 -> "1 video"; n == 0 -> "No videos yet"; else -> "$n videos" }
+fun videosIn(context: android.content.Context, n: Int, more: Boolean = false): String = when {
+    more -> context.getString(app.bloodytube.R.string.more_videos_dynamic, n)
+    n == 0 -> context.getString(app.bloodytube.R.string.no_videos_yet)
+    else -> context.resources.getQuantityString(app.bloodytube.R.plurals.video_count, n, n)
+}

@@ -62,8 +62,8 @@ private fun SongMenu(track: Track, onClosed: () -> Unit) {
             Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
                 Art(track.coverAt(px(56)), Modifier.size(56.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(track.title, style = Type.Head, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    if (track.artist.isNotEmpty()) Text(track.artist, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    app.bloodytube.ui.SpanishText(track.title, style = Type.Head, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    if (track.artist.isNotEmpty()) app.bloodytube.ui.SpanishText(track.artist, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             HorizontalDivider(color = Ink.Line)
@@ -84,7 +84,7 @@ private fun SongMenu(track: Track, onClosed: () -> Unit) {
 private fun Choice(icon: ImageVector, label: String, tint: Color = Ink.Text, onPress: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onPress).padding(horizontal = 22.dp), Arrangement.spacedBy(20.dp), Alignment.CenterVertically) {
         Icon(icon, null, Modifier.size(24.dp), tint)
-        Text(label, style = Type.Label)
+        app.bloodytube.ui.SpanishText(label, style = Type.Label)
     }
 }
 
@@ -92,7 +92,7 @@ private fun Choice(icon: ImageVector, label: String, tint: Color = Ink.Text, onP
 internal fun playOne(track: Track) { Play.song(track); Nav.playerOpen = true }
 internal fun playAll(tracks: List<Track>, from: Int = 0) { if (tracks.isNotEmpty()) { Play.songs(tracks, from); Nav.playerOpen = true } }
 
-private fun say(context: Context, text: String) = Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
+private fun say(context: Context, text: String) = Toast.makeText(context, app.bloodytube.ui.localized(context, text), Toast.LENGTH_SHORT).show()
 
 /** Shows at once, and is taken back if YouTube does not accept it. */
 private fun like(app: Context, track: Track, on: Boolean) {

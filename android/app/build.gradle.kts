@@ -9,6 +9,14 @@ fun setting(name: String) = providers.gradleProperty(name).get()
 android {
     namespace = "app.bloodytube"
     compileSdk = 37
+    val privateSigning = System.getenv("ANDROID_KEYSTORE_FILE")?.takeIf { it.isNotBlank() }?.let { path ->
+        signingConfigs.create("privateRelease") {
+            storeFile = file(path)
+            storePassword = checkNotNull(System.getenv("ANDROID_KEYSTORE_PASSWORD")) { "Missing ANDROID_KEYSTORE_PASSWORD" }
+            keyAlias = checkNotNull(System.getenv("ANDROID_KEY_ALIAS")) { "Missing ANDROID_KEY_ALIAS" }
+            keyPassword = checkNotNull(System.getenv("ANDROID_KEY_PASSWORD")) { "Missing ANDROID_KEY_PASSWORD" }
+        }
+    } ?: signingConfigs.getByName("debug")
     defaultConfig {
         applicationId = "app.bloodytube"
         minSdk = 28
@@ -26,7 +34,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "keep.pro")
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = privateSigning
         }
     }
     buildFeatures { compose = true; buildConfig = true }

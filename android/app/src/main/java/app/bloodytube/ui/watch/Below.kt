@@ -88,12 +88,12 @@ private fun LazyListScope.aheadItems(held: WatchHeld, scope: CoroutineScope, loo
 
 @Composable
 private fun TitleBlock(item: Playing, watch: Watch?, onAbout: () -> Unit) {
-    val open = if (watch == null) Modifier else Modifier.clickable(onClickLabel = "Show the description", role = Role.Button, onClick = onAbout)
+    val open = if (watch == null) Modifier else Modifier.clickable(onClickLabel = localizedLabel("Show the description"), role = Role.Button, onClick = onAbout)
     Column(Modifier.fillMaxWidth().then(open).padding(horizontal = 14.dp, vertical = 12.dp), Arrangement.spacedBy(5.dp)) {
-        Text(watch?.video?.title.orEmpty().ifEmpty { item.title }, style = Type.Title.copy(fontSize = Type.Head.fontSize * 1.12f, lineHeight = Type.Head.lineHeight * 1.12f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(watch?.video?.title.orEmpty().ifEmpty { item.title }, style = Type.Title.copy(fontSize = Type.Head.fontSize * 1.12f, lineHeight = Type.Head.lineHeight * 1.12f), maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (watch != null) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(listOf(watch.views, watch.`when`).filter { it.isNotEmpty() }.joinToString(" • "), Modifier.weight(1f, false), style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text("  ...more", style = Type.Small, color = Ink.Text)
+            app.bloodytube.ui.SpanishText(listOf(watch.views, watch.`when`).filter { it.isNotEmpty() }.joinToString(" • "), Modifier.weight(1f, false), style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText("  ...more", style = Type.Small, color = Ink.Text)
         }
     }
 }
@@ -101,12 +101,12 @@ private fun TitleBlock(item: Playing, watch: Watch?, onAbout: () -> Unit) {
 @Composable
 private fun ChannelRow(watch: Watch) {
     val v = watch.video
-    val open = if (v.byId.isEmpty()) Modifier else Modifier.clickable(onClickLabel = "Open the channel", role = Role.Button) { Nav.go(Spot.Channel(v.byId, v.by)) }
+    val open = if (v.byId.isEmpty()) Modifier else Modifier.clickable(onClickLabel = localizedLabel("Open the channel"), role = Role.Button) { Nav.go(Spot.Channel(v.byId, v.by)) }
     Row(Modifier.fillMaxWidth().padding(end = 14.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Row(Modifier.weight(1f).then(open).heightIn(min = 52.dp).padding(start = 14.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             Face(v.face, v.by, 36.dp)
-            Text(v.by, Modifier.weight(1f, false), style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (watch.fans.isNotEmpty()) Text(watch.fans.substringBefore(" subscriber"), style = Type.Small, maxLines = 1)
+            app.bloodytube.ui.SpanishText(v.by, Modifier.weight(1f, false), style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (watch.fans.isNotEmpty()) app.bloodytube.ui.SpanishText(watch.fans.substringBefore(" subscriber"), style = Type.Small, maxLines = 1)
         }
         if (v.byId.isNotEmpty()) FollowButton(watch)
     }
@@ -165,7 +165,7 @@ internal fun FullActions(item: Playing, watch: Watch?, now: Now, onSpeed: () -> 
 private fun Clear(label: String, icon: ImageVector, tint: Color = Color.White, onPress: () -> Unit) {
     Row(Modifier.heightIn(min = 48.dp).press(sink = 0.95f, onPress = onPress).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Icon(icon, null, Modifier.size(21.dp), tint)
-        Text(label, style = Type.Label, color = Color.White, maxLines = 1)
+        app.bloodytube.ui.SpanishText(label, style = Type.Label, color = Color.White, maxLines = 1)
     }
 }
 
@@ -193,7 +193,7 @@ private fun Bubble(label: String, icon: ImageVector?, on: Boolean = false, back:
     Box(Modifier.heightIn(min = 48.dp).then(state).press(sink = 0.95f, onPress = onPress), Alignment.Center) {
         Row(Modifier.heightIn(min = 36.dp).clip(CircleShape).background(back).padding(horizontal = 14.dp, vertical = 6.dp), Arrangement.spacedBy(7.dp), Alignment.CenterVertically) {
             if (icon != null) Icon(icon, null, Modifier.size(19.dp), if (on && back == Ink.Chip) Ink.Bright else Ink.Text)
-            Text(label, style = Type.Label, maxLines = 1)
+            app.bloodytube.ui.SpanishText(label, style = Type.Label, maxLines = 1)
         }
     }
 }
@@ -211,18 +211,18 @@ private fun TalkCard(talk: TalkHeld, onOpen: () -> Unit) {
         Arrangement.spacedBy(8.dp),
     ) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-            Text("Comments", style = Type.Label)
-            Text(talk.count.substringBefore(' ').takeIf { hasNumber(it) }.orEmpty(), Modifier.weight(1f), style = Type.Small)
+            app.bloodytube.ui.SpanishText("Comments", style = Type.Label)
+            app.bloodytube.ui.SpanishText(talk.count.substringBefore(' ').takeIf { hasNumber(it) }.orEmpty(), Modifier.weight(1f), style = Type.Small)
             if (!failed) Icon(Icons.Rounded.UnfoldMore, null, Modifier.size(18.dp), Ink.Dim)
         }
         when {
             first != null -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Face(first.face, first.by.removePrefix("@"), 24.dp)
-                Text(first.text, style = Type.Small, color = Ink.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(first.text, style = Type.Small, color = Ink.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            failed -> { Text(talk.trouble, style = Type.Small); Text("Try again", style = Type.Label, color = Ink.Bright) }
-            talk.next.isEmpty() -> Text("No comments yet", style = Type.Small)
-            else -> Text("Loading comments", style = Type.Small)
+            failed -> { app.bloodytube.ui.SpanishText(talk.trouble, style = Type.Small); app.bloodytube.ui.SpanishText("Try again", style = Type.Label, color = Ink.Bright) }
+            talk.next.isEmpty() -> app.bloodytube.ui.SpanishText("No comments yet", style = Type.Small)
+            else -> app.bloodytube.ui.SpanishText("Loading comments", style = Type.Small)
         }
     }
 }
@@ -231,9 +231,9 @@ private fun TalkCard(talk: TalkHeld, onOpen: () -> Unit) {
 private fun NextHead() {
     val on by Settings.autoplay.flow.collectAsState()
     Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("Up next", Modifier.weight(1f), style = Type.Head)
+        app.bloodytube.ui.SpanishText("Up next", Modifier.weight(1f), style = Type.Head)
         Row(Modifier.heightIn(min = 48.dp).toggleable(on, role = Role.Switch) { Settings.autoplay.set(it) }, Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-            Text("Autoplay", style = Type.Label, color = Ink.Dim)
+            app.bloodytube.ui.SpanishText("Autoplay", style = Type.Label, color = Ink.Dim)
             Switch(on, null)
         }
     }
@@ -244,7 +244,7 @@ private fun NextStill(v: Video, modifier: Modifier, shape: androidx.compose.ui.g
     Box(modifier.aspectRatio(16f / 9f)) {
         Art(v.still, Modifier.fillMaxSize(), shape)
         val badge = if (v.live) "Live" else v.length
-        if (badge.isNotEmpty()) Text(
+        if (badge.isNotEmpty()) app.bloodytube.ui.SpanishText(
             badge, Modifier.align(Alignment.BottomEnd).padding(edge).background(if (v.live) Ink.Blood else Color.Black.copy(alpha = 0.8f), RoundedCornerShape(5.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
             style = Type.Tiny, color = Color.White,
         )
@@ -257,9 +257,9 @@ private fun NextRow(v: Video) {
     Row(Modifier.fillMaxWidth().press("Play") { Play.video(v) }.padding(horizontal = 14.dp, vertical = 6.dp), Arrangement.spacedBy(12.dp)) {
         NextStill(v, Modifier.weight(0.44f), RoundedCornerShape(10.dp), 5.dp)
         Column(Modifier.weight(0.56f).padding(top = 2.dp), Arrangement.spacedBy(3.dp)) {
-            Text(v.title, style = Type.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (v.by.isNotEmpty()) Text(v.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (v.facts.isNotEmpty()) Text(v.facts, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(v.title, style = Type.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (v.by.isNotEmpty()) app.bloodytube.ui.SpanishText(v.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (v.facts.isNotEmpty()) app.bloodytube.ui.SpanishText(v.facts, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -271,8 +271,8 @@ private fun NextCard(v: Video) {
         Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 11.dp), Arrangement.spacedBy(12.dp)) {
             if (v.face.isNotEmpty()) Face(v.face, v.by, 36.dp)
             Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
-                Text(v.title, style = Type.Label.copy(fontSize = Type.Head.fontSize, lineHeight = Type.Head.lineHeight), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(listOf(v.by, v.facts).filter { it.isNotEmpty() }.joinToString(" • "), style = Type.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(v.title, style = Type.Label.copy(fontSize = Type.Head.fontSize, lineHeight = Type.Head.lineHeight), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(listOf(v.by, v.facts).filter { it.isNotEmpty() }.joinToString(" • "), style = Type.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

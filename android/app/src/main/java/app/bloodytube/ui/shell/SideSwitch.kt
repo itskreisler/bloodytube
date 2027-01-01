@@ -58,9 +58,10 @@ fun SideSwitch(modifier: Modifier = Modifier) {
     }
     fun cross() { view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); Nav.cross() }
     val slide = rememberDraggableState { by -> scope.launch { thumb.snapTo((thumb.value + by / (THUMB * density)).coerceIn(0f, 1f)) } }
+    val switchLabel = localizedLabel(if (Nav.side == Side.Tube) "Switch to Music" else "Switch to YouTube")
     Spacer(
         modifier.size(WIDE.dp, 48.dp)
-            .semantics { contentDescription = if (Nav.side == Side.Tube) "Switch to Music" else "Switch to YouTube" }
+            .semantics { contentDescription = switchLabel }
             .draggable(slide, Orientation.Horizontal, onDragStopped = { speed ->
                 val far = kotlin.math.abs(thumb.value - place) + (if (place == 0f) speed else -speed) / (THUMB * density) * 0.12f
                 if (far > 0.5f) cross() else thumb.animateTo(place, spring(0.6f, 420f), speed / (THUMB * density))

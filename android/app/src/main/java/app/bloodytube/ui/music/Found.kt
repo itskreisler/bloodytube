@@ -107,7 +107,7 @@ private fun Everything(query: String, finds: Finds, pad: PaddingValues, menu: (T
 private fun LazyListScope.part(part: Part, feed: Feed<*>, onPart: (Part) -> Unit, bare: Boolean = feed.items.isEmpty(), content: LazyListScope.() -> Unit) {
     if (feed.trouble.isNotEmpty()) return item("trouble $part", "line") { TroubleLine("${part.name} did not load. ${feed.trouble}") { feed.load(true) } }
     if (bare) return
-    item("head $part", "head") { ShelfHead(part.name) { TextButton({ onPart(part) }) { Text("Show all", style = Type.Label, color = Ink.Dim) } } }
+    item("head $part", "head") { ShelfHead(part.name) { TextButton({ onPart(part) }) { app.bloodytube.ui.SpanishText("Show all", style = Type.Label, color = Ink.Dim) } } }
     content()
 }
 
@@ -128,9 +128,9 @@ private fun TopResult(pick: Pick, menu: (Track) -> Unit) {
                 if (song != null) Icon(Icons.Rounded.PlayArrow, null, Modifier.size(40.dp).background(Ink.Blood, CircleShape).padding(6.dp), Ink.Text)
             }
             Column(Modifier.weight(1f)) {
-                Text(song?.title ?: card?.title.orEmpty(), style = Type.Title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(song?.title ?: card?.title.orEmpty(), style = Type.Title, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val by = song?.artist ?: card?.by.orEmpty()
-                if (by.isNotEmpty()) Text(by, Modifier.padding(top = 2.dp), style = Type.Body, color = Ink.Dim, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (by.isNotEmpty()) app.bloodytube.ui.SpanishText(by, Modifier.padding(top = 2.dp), style = Type.Body, color = Ink.Dim, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (song != null) Tap(Icons.Rounded.MoreVert, "More for ${song.title}", tint = Ink.Dim) { menu(song) }
         }
