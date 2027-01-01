@@ -83,7 +83,7 @@ internal fun Still(v: Video, cut: Cut, modifier: Modifier, shape: Shape) {
 
 @Composable
 private fun Badge(text: String, back: Color, modifier: Modifier) {
-    Text(text, modifier.padding(6.dp).background(back, RoundedCornerShape(4.dp)).padding(horizontal = 5.dp, vertical = 2.dp), style = Type.Tiny, color = Color.White, maxLines = 1)
+    app.bloodytube.ui.SpanishText(text, modifier.padding(6.dp).background(back, RoundedCornerShape(4.dp)).padding(horizontal = 5.dp, vertical = 2.dp), style = Type.Tiny, color = Color.White, maxLines = 1)
 }
 
 /** The picture at the head of a playlist page. */
@@ -100,13 +100,13 @@ fun BigCard(v: Video, onMenu: (Video) -> Unit, modifier: Modifier = Modifier.fil
         Still(v, Cut.Wide, Modifier.fillMaxWidth().aspectRatio(16f / 9f), if (round) RoundedCornerShape(12.dp) else RectangleShape)
         Row(Modifier.padding(start = 6.dp, top = 6.dp)) {
             if (v.by.isNotEmpty()) {
-                val touch = if (v.byId.isEmpty()) Modifier else Modifier.clip(CircleShape).clickable(onClickLabel = "Go to ${v.by}", role = Role.Button) { openChannel(v) }.semantics { contentDescription = v.by }
+                val touch = if (v.byId.isEmpty()) Modifier else Modifier.clip(CircleShape).clickable(onClickLabel = localizedLabel("Go to ${v.by}"), role = Role.Button) { openChannel(v) }.semantics { contentDescription = v.by }
                 Box(touch.size(48.dp), Alignment.Center) { Face(v.face, v.by, 36.dp) }
             }
             Column(Modifier.weight(1f).padding(start = 6.dp, top = 5.dp), Arrangement.spacedBy(3.dp)) {
-                Text(v.title, style = Type.Head.copy(fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(v.title, style = Type.Head.copy(fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val facts = factsOf(v.by, v.facts)
-                if (facts.isNotEmpty()) Text(facts, style = Type.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (facts.isNotEmpty()) app.bloodytube.ui.SpanishText(facts, style = Type.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (v.plays) MenuDots(v, onMenu) else Spacer(Modifier.width(16.dp))
         }
@@ -119,9 +119,9 @@ fun SmallRow(v: Video, onMenu: (Video) -> Unit, showBy: Boolean = true, onOpen: 
     Row(Modifier.fillMaxWidth().press(onPress = onOpen).padding(start = 16.dp, top = 6.dp, bottom = 6.dp)) {
         Still(v, Cut.Small, Modifier.width(160.dp).aspectRatio(16f / 9f), RoundedCornerShape(10.dp))
         Column(Modifier.weight(1f).padding(start = 12.dp, top = 2.dp), Arrangement.spacedBy(3.dp)) {
-            Text(v.title, style = Type.Label, maxLines = 3, overflow = TextOverflow.Ellipsis)
-            if (showBy && v.by.isNotEmpty()) Text(v.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (v.facts.isNotEmpty()) Text(v.facts, style = Type.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(v.title, style = Type.Label, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            if (showBy && v.by.isNotEmpty()) app.bloodytube.ui.SpanishText(v.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (v.facts.isNotEmpty()) app.bloodytube.ui.SpanishText(v.facts, style = Type.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         if (v.plays) MenuDots(v, onMenu) else Spacer(Modifier.width(16.dp))
     }
@@ -134,8 +134,8 @@ fun SmallCard(v: Video, onMenu: (Video) -> Unit) {
         Still(v, Cut.Small, Modifier.fillMaxWidth().aspectRatio(16f / 9f), RoundedCornerShape(10.dp))
         Row {
             Column(Modifier.weight(1f).padding(top = 7.dp), Arrangement.spacedBy(2.dp)) {
-                Text(v.title, style = Type.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (v.by.isNotEmpty()) Text(v.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(v.title, style = Type.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (v.by.isNotEmpty()) app.bloodytube.ui.SpanishText(v.by, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (v.plays) MenuDots(v, onMenu)
         }
@@ -147,8 +147,8 @@ fun ChannelRow(v: Video) {
     Row(Modifier.fillMaxWidth().press { open(v) }.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
         Box(Modifier.width(112.dp), Alignment.Center) { Face(v.face, v.title, 84.dp) }
         Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
-            Text(v.title, style = Type.Head, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (v.facts.isNotEmpty()) Text(v.facts, style = Type.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(v.title, style = Type.Head, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (v.facts.isNotEmpty()) app.bloodytube.ui.SpanishText(v.facts, style = Type.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -159,8 +159,8 @@ fun ShortCard(v: Video, onMenu: (Video) -> Unit, modifier: Modifier) {
     Box(modifier.aspectRatio(9f / 16f).press { open(v) }) {
         Still(v, Cut.Tall, Modifier.fillMaxSize(), RoundedCornerShape(12.dp))
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().clip(RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)).background(Shade).padding(start = 10.dp, end = 10.dp, top = 28.dp, bottom = 10.dp), Arrangement.spacedBy(2.dp)) {
-            Text(v.title, style = Type.Label, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (v.facts.isNotEmpty()) Text(v.facts, style = Type.Tiny, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(v.title, style = Type.Label, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (v.facts.isNotEmpty()) app.bloodytube.ui.SpanishText(v.facts, style = Type.Tiny, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Box(Modifier.align(Alignment.TopEnd)) { Tap(Icons.Rounded.MoreVert, "More for ${v.title}", size = 20.dp, tint = Color.White) { onMenu(v) } }
     }
@@ -171,7 +171,7 @@ private val Shade = Brush.verticalGradient(listOf(Color.Transparent, Color(0xD90
 @Composable
 private fun ShortsShelf(shorts: List<Video>, onMenu: (Video) -> Unit) {
     Column(Modifier.padding(top = 4.dp, bottom = 20.dp)) {
-        Text("Shorts", Modifier.padding(horizontal = 16.dp, vertical = 10.dp).semantics { heading() }, style = Type.Title)
+        app.bloodytube.ui.SpanishText("Shorts", Modifier.padding(horizontal = 16.dp, vertical = 10.dp).semantics { heading() }, style = Type.Title)
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(shorts, { it.id }, { "short" }) { ShortCard(it, onMenu, Modifier.width(158.dp)) }
         }
@@ -239,6 +239,6 @@ fun LazyListScope.feedEnd(feed: Feed, empty: String, note: String = "", onStart:
 fun BackRow(title: String) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 4.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
         Tap(Icons.AutoMirrored.Rounded.ArrowBack, "Back") { Nav.back() }
-        Text(title, Modifier.weight(1f).padding(end = 12.dp), style = Type.Head, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(title, Modifier.weight(1f).padding(end = 12.dp), style = Type.Head, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

@@ -69,8 +69,8 @@ private fun TopRow(now: Now, captions: Captions, full: Boolean, acts: StageActs,
     Row(modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Tap(Icons.Rounded.KeyboardArrowDown, if (full) "Leave full screen" else "Shrink the video", size = 32.dp, tint = Color.White, onPress = if (full) acts.full else acts.collapse)
         if (full) Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
-            Text(now.item?.title.orEmpty(), style = Type.Head, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(now.item?.by.orEmpty(), style = Type.Small, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(now.item?.title.orEmpty(), style = Type.Head, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(now.item?.by.orEmpty(), style = Type.Small, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         } else Spacer(Modifier.weight(1f))
         AutoplaySwitch(stir)
         val on = captions.chosen != null
@@ -84,7 +84,8 @@ private fun TopRow(now: Now, captions: Captions, full: Boolean, acts: StageActs,
 private fun AutoplaySwitch(stir: () -> Unit) {
     val on by Settings.autoplay.flow.collectAsState()
     val at by animateFloatAsState(if (on) 1f else 0f, spring(0.7f, 500f), label = "autoplay")
-    Box(Modifier.size(52.dp, 48.dp).semantics { contentDescription = "Autoplay" }.toggleable(on, role = Role.Switch) { stir(); Settings.autoplay.set(it) }, Alignment.Center) {
+    val autoplayLabel = localizedLabel("Autoplay")
+    Box(Modifier.size(52.dp, 48.dp).semantics { contentDescription = autoplayLabel }.toggleable(on, role = Role.Switch) { stir(); Settings.autoplay.set(it) }, Alignment.Center) {
         Box(Modifier.size(34.dp, 14.dp).background(Color.White.copy(alpha = 0.35f), CircleShape))
         Box(Modifier.offset { IntOffset(((at - 0.5f) * 16.dp.toPx()).roundToInt(), 0) }.size(20.dp).background(if (on) Color.White else Color(0xFFB9B2B3), CircleShape), Alignment.Center) {
             Icon(if (on) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, null, Modifier.size(14.dp), Color.Black)
@@ -137,8 +138,8 @@ private fun LiveSign(place: Place, stir: () -> Unit) {
     val late by remember { derivedStateOf { place.at; Play.behindMs > LATE_MS } }
     Row(Modifier.heightIn(min = 40.dp).press(if (late) "Go to what is on now" else "Live") { stir(); if (late) Play.toLive() }.wrapContentHeight().background(DISC, CircleShape).padding(horizontal = 11.dp, vertical = 5.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
         Box(Modifier.size(8.dp).background(if (late) Color.White.copy(alpha = 0.6f) else Ink.Bright, CircleShape))
-        Text("LIVE", style = Type.Small.copy(fontWeight = FontWeight.SemiBold), color = Color.White.copy(alpha = if (late) 0.75f else 1f))
-        if (late) Text("-${clock(Play.behindMs)}", style = Type.Small, color = Color.White.copy(alpha = 0.75f))
+        app.bloodytube.ui.SpanishText("LIVE", style = Type.Small.copy(fontWeight = FontWeight.SemiBold), color = Color.White.copy(alpha = if (late) 0.75f else 1f))
+        if (late) app.bloodytube.ui.SpanishText("-${clock(Play.behindMs)}", style = Type.Small, color = Color.White.copy(alpha = 0.75f))
     }
 }
 
@@ -149,8 +150,8 @@ private const val LATE_MS = 40_000L
 private fun Times(place: Place, durationMs: Long) {
     val s by remember { derivedStateOf { place.at / 1000 } }
     Row(Modifier.background(DISC, CircleShape).padding(horizontal = 11.dp, vertical = 5.dp)) {
-        Text(clock(s * 1000), style = Type.Small.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
-        Text(" / ${clock(durationMs)}", style = Type.Small, color = Color.White.copy(alpha = 0.75f))
+        app.bloodytube.ui.SpanishText(clock(s * 1000), style = Type.Small.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+        app.bloodytube.ui.SpanishText(" / ${clock(durationMs)}", style = Type.Small, color = Color.White.copy(alpha = 0.75f))
     }
 }
 
@@ -161,13 +162,14 @@ private fun SeekBar(place: Place, durationMs: Long, low: Dp, onScrub: (Boolean) 
     val latest by rememberUpdatedState(durationMs)
     DisposableEffect(Unit) { onDispose { onScrub(false) } }
     val seconds by remember { derivedStateOf { place.at / 1000 } }
+    val placeLabel = localizedLabel("Place in the video")
     fun goTo(ms: Long) { Play.seek(ms); place.at = ms }
     Box(modifier) {
         Canvas(
             // At its start the knob lies where a swipe would mean Back.
             Modifier.fillMaxSize().systemGestureExclusion()
                 .semantics {
-                    contentDescription = "Place in the video"
+                    contentDescription = placeLabel
                     stateDescription = clock(seconds * 1000)
                     progressBarRangeInfo = ProgressBarRangeInfo((seconds * 1000f / latest.coerceAtLeast(1)).coerceIn(0f, 1f), 0f..1f)
                     setProgress { goTo((it.coerceIn(0f, 1f) * latest).toLong()); true }
@@ -194,7 +196,7 @@ private fun SeekBar(place: Place, durationMs: Long, low: Dp, onScrub: (Boolean) 
             line(if (scrub >= 0) scrub else place.at / whole, place.loaded / whole, scrub >= 0, low.toPx())
         }
         if (scrub >= 0) {
-            Text(
+            app.bloodytube.ui.SpanishText(
                 clock((scrub * durationMs).toLong()),
                 Modifier.layout { m, c ->
                     val p = m.measure(Constraints(maxWidth = c.maxWidth))

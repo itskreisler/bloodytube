@@ -115,7 +115,7 @@ private fun FilterPanel(query: String) {
 @Composable
 private fun Group(name: String, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-        Text(name, Modifier.semantics { heading() }, style = Type.Head)
+        app.bloodytube.ui.SpanishText(name, Modifier.semantics { heading() }, style = Type.Head)
         FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) { content() }
     }
 }
@@ -123,11 +123,11 @@ private fun Group(name: String, content: @Composable () -> Unit) {
 @Composable
 private fun Choice(label: String, on: Boolean, can: Boolean = true, onPress: () -> Unit) {
     Box(Modifier.alpha(if (can) 1f else 0.35f).height(38.dp).clip(RoundedCornerShape(10.dp)).background(if (on) Ink.Text else Ink.Chip).selectable(on, can, Role.Checkbox, onClick = onPress).padding(horizontal = 14.dp), Alignment.Center) {
-        Text(label, style = Type.Label, color = if (on) Ink.Back else Ink.Text, maxLines = 1)
+        app.bloodytube.ui.SpanishText(label, style = Type.Label, color = if (on) Ink.Back else Ink.Text, maxLines = 1)
     }
 }
 
 @Composable
 private fun Wide(label: String, strong: Boolean, modifier: Modifier, onPress: () -> Unit) {
-    Box(modifier.press(onPress = onPress).height(48.dp).clip(RoundedCornerShape(14.dp)).background(if (strong) Ink.Blood else Ink.Chip), Alignment.Center) { Text(label, style = Type.Label) }
+    Box(modifier.press(onPress = onPress).height(48.dp).clip(RoundedCornerShape(14.dp)).background(if (strong) Ink.Blood else Ink.Chip), Alignment.Center) { app.bloodytube.ui.SpanishText(label, style = Type.Label) }
 }

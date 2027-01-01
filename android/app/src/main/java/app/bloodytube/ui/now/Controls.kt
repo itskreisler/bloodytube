@@ -55,8 +55,8 @@ internal fun TopRow(now: Now, item: Playing, onDown: () -> Unit) {
         Tap(Icons.Rounded.KeyboardArrowDown, "Close the player", size = 30.dp, onPress = onDown)
         Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             if (item.album.isNotEmpty()) {
-                Text("Playing from", style = Type.Tiny, maxLines = 1)
-                Text(item.album, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                app.bloodytube.ui.SpanishText("Playing from", style = Type.Tiny, maxLines = 1)
+                app.bloodytube.ui.SpanishText(item.album, style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
             }
         }
         More(now, item)
@@ -100,8 +100,8 @@ private fun More(now: Now, item: Playing) {
 @Composable
 private fun Choice(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector? = null, note: String = "", onPress: () -> Unit) {
     DropdownMenuItem(
-        { Text(label, style = Type.Label) }, onPress,
-        leadingIcon = icon?.let { { Icon(it, null, tint = Ink.Text) } }, trailingIcon = if (note.isEmpty()) null else { { Text(note, style = Type.Small) } },
+        { app.bloodytube.ui.SpanishText(label, style = Type.Label) }, onPress,
+        leadingIcon = icon?.let { { Icon(it, null, tint = Ink.Text) } }, trailingIcon = if (note.isEmpty()) null else { { app.bloodytube.ui.SpanishText(note, style = Type.Small) } },
     )
 }
 
@@ -110,14 +110,14 @@ private fun Choice(label: String, icon: androidx.compose.ui.graphics.vector.Imag
 internal fun Controls(now: Now, item: Playing) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
         if (now.trouble.isNotEmpty()) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(now.trouble, Modifier.weight(1f), Ink.Bright, style = Type.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            TextButton({ Play.toggle() }, Modifier.heightIn(min = 48.dp)) { Text("Try again", style = Type.Label) }
+            app.bloodytube.ui.SpanishText(now.trouble, Modifier.weight(1f), Ink.Bright, style = Type.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            TextButton({ Play.toggle() }, Modifier.heightIn(min = 48.dp)) { app.bloodytube.ui.SpanishText("Try again", style = Type.Label) }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // Two rounds, then it rests, so a paused page uses no frames.
-                key(item.id) { Text(item.title, Modifier.basicMarquee(iterations = 2, animationMode = MarqueeAnimationMode.Immediately, repeatDelayMillis = 2500, initialDelayMillis = 2500), style = Type.Huge, maxLines = 1) }
-                if (item.by.isNotEmpty()) Text(item.by, style = Type.Head, color = Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                key(item.id) { app.bloodytube.ui.SpanishText(item.title, Modifier.basicMarquee(iterations = 2, animationMode = MarqueeAnimationMode.Immediately, repeatDelayMillis = 2500, initialDelayMillis = 2500), style = Type.Huge, maxLines = 1) }
+                if (item.by.isNotEmpty()) app.bloodytube.ui.SpanishText(item.by, style = Type.Head, color = Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Heart(item)
         }
@@ -146,11 +146,12 @@ private fun SeekBar(now: Now, id: String) {
 
     var width by remember { mutableFloatStateOf(1f) }
     val canSeek = now.durationMs > 0
+    val placeLabel = localizedLabel("Place in the song")
     val drag = rememberDraggableState { if (held.floatValue >= 0f) held.floatValue = (held.floatValue + it / width).coerceIn(0f, 1f) }
     Canvas(
         Modifier.fillMaxWidth().height(48.dp).onSizeChanged { width = it.width.toFloat().coerceAtLeast(1f) }
             .semantics {
-                contentDescription = "Place in the song"
+                contentDescription = placeLabel
                 progressBarRangeInfo = ProgressBarRangeInfo(part(), 0f..1f)
                 stateDescription = "${clock((part() * length).toLong())} of ${clock(length)}"
                 setProgress { go(it); true }
@@ -169,8 +170,8 @@ private fun SeekBar(now: Now, id: String) {
     }
     Row(Modifier.fillMaxWidth().offset(y = (-10).dp), Arrangement.SpaceBetween) {
         val second by remember(id) { derivedStateOf { (if (held.floatValue >= 0f) (held.floatValue * length).toLong() else at.longValue) / 1000 } }
-        Text(clock(second * 1000), style = Type.Small)
-        if (canSeek) Text(clock(now.durationMs), style = Type.Small)
+        app.bloodytube.ui.SpanishText(clock(second * 1000), style = Type.Small)
+        if (canSeek) app.bloodytube.ui.SpanishText(clock(now.durationMs), style = Type.Small)
     }
 }
 
@@ -191,7 +192,8 @@ private fun Buttons(now: Now) {
 
 @Composable
 private fun PlayCircle(now: Now, size: Dp) {
-    Box(Modifier.press(sink = 0.93f) { Play.toggle() }.size(size).clip(CircleShape).background(Color.White).semantics { contentDescription = if (now.playing || now.waiting) "Pause" else "Play" }, Alignment.Center) {
+    val playLabel = localizedLabel(if (now.playing || now.waiting) "Pause" else "Play")
+    Box(Modifier.press(sink = 0.93f) { Play.toggle() }.size(size).clip(CircleShape).background(Color.White).semantics { contentDescription = playLabel }, Alignment.Center) {
         if (now.waiting) CircularProgressIndicator(Modifier.size(size * 0.45f), Ink.Back, 3.dp)
         else Icon(if (now.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, null, Modifier.size(size * 0.56f), Ink.Back)
     }
@@ -200,6 +202,9 @@ private fun PlayCircle(now: Now, size: Dp) {
 /** Play or pause without the circle, for narrow bars. */
 @Composable
 internal fun PlaySmall(now: Now) {
-    if (now.waiting) Box(Modifier.size(48.dp).press("Pause") { Play.toggle() }.semantics { contentDescription = "Loading" }, Alignment.Center) { CircularProgressIndicator(Modifier.size(22.dp), Ink.Text, 2.dp) }
+    if (now.waiting) {
+        val loadingLabel = localizedLabel("Loading")
+        Box(Modifier.size(48.dp).press("Pause") { Play.toggle() }.semantics { contentDescription = loadingLabel }, Alignment.Center) { CircularProgressIndicator(Modifier.size(22.dp), Ink.Text, 2.dp) }
+    }
     else Tap(if (now.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (now.playing) "Pause" else "Play", size = 30.dp) { Play.toggle() }
 }

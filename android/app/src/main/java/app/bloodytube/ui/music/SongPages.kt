@@ -101,7 +101,7 @@ private fun SongsPage(title: String, songs: List<Track>, feed: Feed<Track>?, not
 private fun FoldedTitle(title: String, scrolled: () -> Float) {
     Box(Modifier.fillMaxWidth().height(56.dp)) {
         Box(Modifier.fillMaxSize().graphicsLayer { alpha = ((scrolled() - 260.dp.toPx()) / 60.dp.toPx()).coerceIn(0f, 1f) }.background(Ink.Back).clearAndSetSemantics {}, Alignment.CenterStart) {
-            Text(title, Modifier.padding(start = 56.dp, end = 16.dp), style = Type.Head, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(title, Modifier.padding(start = 56.dp, end = 16.dp), style = Type.Head, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Tap(Icons.AutoMirrored.Rounded.ArrowBack, "Back", Modifier.align(Alignment.CenterStart).padding(start = 4.dp)) { Nav.back() }
     }
@@ -131,9 +131,9 @@ private fun Head(title: String, by: String, songs: List<Track>, pack: Pack, more
         Spacer(Modifier.matchParentSize().background(fade))
         Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 40.dp, bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             art()
-            Text(title, Modifier.padding(top = 18.dp).semantics { heading() }, style = Type.Huge, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
-            if (by.isNotEmpty()) Text(by, Modifier.padding(top = 4.dp), style = Type.Body, color = Ink.Dim, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(timed(songs, more != Rest.None), Modifier.padding(top = 4.dp), style = Type.Small)
+            app.bloodytube.ui.SpanishText(title, Modifier.padding(top = 18.dp).semantics { heading() }, style = Type.Huge, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            if (by.isNotEmpty()) app.bloodytube.ui.SpanishText(by, Modifier.padding(top = 4.dp), style = Type.Body, color = Ink.Dim, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(timed(songs, more != Rest.None), Modifier.padding(top = 4.dp), style = Type.Small)
             PlayButtons(songs, pack, more)
         }
     }
@@ -146,8 +146,8 @@ private fun ArtistHead(card: Card, songs: List<Track>, pack: Pack, more: Rest) {
             Art(card.coverAt(px(390)), Modifier.fillMaxSize(), RoundedCornerShape(0.dp))
             Spacer(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color(0x66000000), 0.4f to Color.Transparent, 1f to Ink.Back)))
             Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 16.dp, vertical = 8.dp)) {
-                Text(card.title, Modifier.semantics { heading() }, style = Type.Huge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (card.by.isNotEmpty()) Text(card.by, style = Type.Body, color = Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(card.title, Modifier.semantics { heading() }, style = Type.Huge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (card.by.isNotEmpty()) app.bloodytube.ui.SpanishText(card.by, style = Type.Body, color = Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Box(Modifier.fillMaxWidth(), Alignment.Center) { PlayButtons(songs, pack, more) }
@@ -170,5 +170,6 @@ private fun PlayButtons(songs: List<Track>, pack: Pack, more: Rest) {
 
 @Composable
 private fun Round(icon: ImageVector, says: String, size: Dp, color: Color, ink: Color = Color.White, onPress: () -> Unit) {
-    Box(Modifier.size(size).press(sink = 0.93f, onPress = onPress).background(color, CircleShape).semantics { contentDescription = says }, Alignment.Center) { Icon(icon, null, Modifier.size(size * 0.5f), ink) }
+    val buttonLabel = localizedLabel(says)
+    Box(Modifier.size(size).press(sink = 0.93f, onPress = onPress).background(color, CircleShape).semantics { contentDescription = buttonLabel }, Alignment.Center) { Icon(icon, null, Modifier.size(size * 0.5f), ink) }
 }

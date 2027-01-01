@@ -34,7 +34,7 @@ internal object Likes {
         scope.launch {
             try { YouTube.rate(track.id, on) } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 if (Keep.likedSongs.value.any { it.id == track.id } == on) Keep.likeSong(track, !on)
-                Toast.makeText(app, (e as? Trouble)?.message ?: "YouTube did not save this like", Toast.LENGTH_LONG).show()
+                Toast.makeText(app, app.bloodytube.ui.localized(app, (e as? Trouble)?.message ?: "YouTube did not save this like"), Toast.LENGTH_LONG).show()
             }
         }
     }

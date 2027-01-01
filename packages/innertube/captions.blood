@@ -23,8 +23,8 @@ priv struct CaptionClient {
     deviceModel: str = "iPhone16,2"
     osName: str = "iPhone"
     osVersion: str = "18.3.2.22D82"
-    hl: str = "en"
-    gl: str = "US"
+    hl: str = "es"
+    gl: str = "ES"
 }
 
 @derive(std.Json)

@@ -83,7 +83,7 @@ internal fun SearchLook(text: String, modifier: Modifier = Modifier.padding(hori
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
         Icon(Icons.Rounded.Search, null, Modifier.size(22.dp), Ink.Dim)
-        Text(text, style = Type.Body, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(text, style = Type.Body, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -95,6 +95,6 @@ private fun MoodTile(mood: Mood, modifier: Modifier, onPress: () -> Unit) {
     val color = bloods[mood.name.hashCode().mod(bloods.size)]
     val paint = remember(color) { Brush.linearGradient(listOf(color, color.copy(red = color.red * 0.55f, green = color.green * 0.55f, blue = color.blue * 0.55f))) }
     Box(modifier.fillMaxHeight().heightIn(min = 60.dp).press(onPress = onPress).clip(RoundedCornerShape(10.dp)).background(paint).padding(horizontal = 14.dp, vertical = 10.dp), Alignment.CenterStart) {
-        Text(mood.name, style = Type.Head, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(mood.name, style = Type.Head, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }

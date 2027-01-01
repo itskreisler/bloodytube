@@ -124,7 +124,7 @@ private fun QueueLine(row: QueueRow, current: Boolean, playing: Boolean, held: B
         Icon(Icons.Rounded.Delete, null, Modifier.align(Alignment.CenterStart).padding(start = 20.dp).graphicsLayer { alpha = if (x.far > 0f) 1f else 0f }, Ink.Text)
         Icon(Icons.Rounded.Delete, null, Modifier.align(Alignment.CenterEnd).padding(end = 20.dp).graphicsLayer { alpha = if (x.far < 0f) 1f else 0f }, Ink.Text)
         Row(
-            Modifier.fillMaxWidth().graphicsLayer { translationX = x.far }.background(back).clickable(onClickLabel = "Play") { order.placeOf(row.key).let { if (it >= 0) Play.jump(it) } }.then(actions).heightIn(min = 64.dp).padding(start = 16.dp),
+            Modifier.fillMaxWidth().graphicsLayer { translationX = x.far }.background(back).clickable(onClickLabel = localizedLabel("Play")) { order.placeOf(row.key).let { if (it >= 0) Play.jump(it) } }.then(actions).heightIn(min = 64.dp).padding(start = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(contentAlignment = Alignment.Center) {
@@ -134,9 +134,9 @@ private fun QueueLine(row: QueueRow, current: Boolean, playing: Boolean, held: B
                 }
             }
             Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 8.dp)) {
-                Text(row.item.title, style = Type.Label, color = if (current) Ink.Bright else Ink.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(row.item.title, style = Type.Label, color = if (current) Ink.Bright else Ink.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val facts = listOf(row.item.by, if (row.item.durationMs > 0) clock(row.item.durationMs) else "").filter { it.isNotEmpty() }.joinToString(" · ")
-                if (facts.isNotEmpty()) Text(facts, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (facts.isNotEmpty()) app.bloodytube.ui.SpanishText(facts, style = Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Handle(row.key, order)
         }

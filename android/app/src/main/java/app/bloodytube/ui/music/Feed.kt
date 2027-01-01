@@ -168,7 +168,7 @@ internal fun LazyListScope.morePages(feed: Feed<*>) {
 @Composable
 internal fun TroubleLine(text: String, again: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, Modifier.weight(1f), style = Type.Body, color = Ink.Dim)
-        TextButton(again) { Text("Try again", style = Type.Label, color = Ink.Bright) }
+        app.bloodytube.ui.SpanishText(text, Modifier.weight(1f), style = Type.Body, color = Ink.Dim)
+        TextButton(again) { app.bloodytube.ui.SpanishText("Try again", style = Type.Label, color = Ink.Bright) }
     }
 }

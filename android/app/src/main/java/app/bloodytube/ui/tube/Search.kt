@@ -77,7 +77,7 @@ fun TubeSearch() {
             items(shown, { it }) { text ->
                 Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { submit(text) }.heightIn(min = 52.dp).padding(start = 16.dp, end = 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
                     Icon(Icons.Rounded.History, null, Modifier.size(22.dp), Ink.Dim)
-                    Text(text, Modifier.weight(1f), style = Type.Body, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    app.bloodytube.ui.SpanishText(text, Modifier.weight(1f), style = Type.Body, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Tap(Icons.Rounded.Close, "Remove $text from recent searches", size = 18.dp, tint = Ink.Faint) { recent.remove(text) }
                 }
             }
@@ -91,15 +91,16 @@ private val Pill = RoundedCornerShape(24.dp)
 @Composable
 private fun SearchField(field: TextFieldValue, onChange: (TextFieldValue) -> Unit, onSubmit: () -> Unit) {
     val focus = remember { FocusRequester() }
+    val searchLabel = localizedLabel("Search YouTube")
     LaunchedEffect(Unit) { focus.requestFocus() }
     Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 6.dp, bottom = 6.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
         Tap(Icons.AutoMirrored.Rounded.ArrowBack, "Back") { Nav.back() }
         Row(Modifier.weight(1f).clip(Pill).background(Ink.Chip).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
             BasicTextField(
-                field, onChange, Modifier.weight(1f).padding(start = 16.dp, top = 12.dp, bottom = 12.dp).focusRequester(focus).semantics { contentDescription = "Search YouTube" },
+                field, onChange, Modifier.weight(1f).padding(start = 16.dp, top = 12.dp, bottom = 12.dp).focusRequester(focus).semantics { contentDescription = searchLabel },
                 textStyle = Type.Head.copy(fontWeight = Type.Body.fontWeight), singleLine = true, cursorBrush = SolidColor(Ink.Bright),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { onSubmit() }),
-                decorationBox = { inner -> Box { if (field.text.isEmpty()) Text("Search YouTube", style = Type.Head.copy(fontWeight = Type.Body.fontWeight), color = Ink.Faint, maxLines = 1); inner() } },
+                decorationBox = { inner -> Box { if (field.text.isEmpty()) app.bloodytube.ui.SpanishText("Search YouTube", style = Type.Head.copy(fontWeight = Type.Body.fontWeight), color = Ink.Faint, maxLines = 1); inner() } },
             )
             if (field.text.isEmpty()) Spacer(Modifier.width(16.dp))
             else Tap(Icons.Rounded.Close, "Clear", size = 20.dp, tint = Ink.Dim) { onChange(TextFieldValue()) }

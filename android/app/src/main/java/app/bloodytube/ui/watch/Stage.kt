@@ -72,9 +72,14 @@ internal fun Stage(now: Now, place: Place, captions: Captions, full: Boolean, ac
     LaunchedEffect(zoom.words) { if (zoom.words.isNotEmpty()) { delay(900); zoom.words = "" } }
 
     val controls = s.shown || now.trouble.isNotEmpty()
+    val videoLabel = localizedLabel("Video")
+    val controlsLabel = localizedLabel("Show or hide the controls")
     Box(
         modifier.background(Color.Black).onSizeChanged { zoom.fit(it, now.aspect) }.pointerInput(s) { watchTouches(s) }
-            .semantics { contentDescription = "Video"; onClick("Show or hide the controls") { s.toggle(); true } },
+            .semantics {
+                contentDescription = videoLabel
+                onClick(controlsLabel) { s.toggle(); true }
+            },
         Alignment.Center,
     ) {
         SideEffect { zoom.fit(zoom.size, now.aspect) }
@@ -210,7 +215,7 @@ private fun BoxScope.SkipWave(b: Burst) {
             Arrangement.spacedBy(4.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
         ) {
             Icon(if (b.side < 0) Icons.Rounded.FastRewind else Icons.Rounded.FastForward, null, Modifier.size(30.dp), Color.White)
-            Text("${b.seconds} seconds", style = Type.Label, color = Color.White)
+            app.bloodytube.ui.SpanishText("${b.seconds} seconds", style = Type.Label, color = Color.White)
         }
     }
 }
@@ -220,7 +225,7 @@ private fun SoundOnly(controls: Boolean) {
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.62f)), Alignment.Center) {
         if (!controls) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Rounded.Headphones, null, Modifier.size(40.dp), Color.White)
-            Text("Playing sound only", style = Type.Label, color = Color.White)
+            app.bloodytube.ui.SpanishText("Playing sound only", style = Type.Label, color = Color.White)
         }
     }
 }
@@ -228,18 +233,18 @@ private fun SoundOnly(controls: Boolean) {
 @Composable
 private fun StageTrouble(words: String) {
     Column(Modifier.padding(horizontal = 56.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
-        Text(words, style = Type.Label, color = Color.White, textAlign = TextAlign.Center, maxLines = 3)
-        Button({ Play.toggle() }) { Text("Try again", style = Type.Label) }
+        app.bloodytube.ui.SpanishText(words, style = Type.Label, color = Color.White, textAlign = TextAlign.Center, maxLines = 3)
+        Button({ Play.toggle() }) { app.bloodytube.ui.SpanishText("Try again", style = Type.Label) }
     }
 }
 
 @Composable
-private fun Said(words: String, modifier: Modifier) = Text(words, modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 6.dp), style = Type.Label, color = Color.White)
+private fun Said(words: String, modifier: Modifier) = app.bloodytube.ui.SpanishText(words, modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 6.dp), style = Type.Label, color = Color.White)
 
 @Composable
 private fun Pill2x(modifier: Modifier) {
     Row(modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 6.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
-        Text("2x", style = Type.Label, color = Color.White)
+        app.bloodytube.ui.SpanishText("2x", style = Type.Label, color = Color.White)
         Icon(Icons.Rounded.FastForward, null, Modifier.size(18.dp), Color.White)
     }
 }

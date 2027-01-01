@@ -55,7 +55,7 @@ internal fun Gear(page: GearPage?, now: Now, captions: Captions, scope: Coroutin
     if (page != null) BackHandler { onPage(if (page == GearPage.All) null else GearPage.All) }
     Box(Modifier.fillMaxSize()) {
         AnimatedVisibility(page != null, Modifier.matchParentSize(), fadeIn(tween(180)), fadeOut(tween(160))) {
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)).clickable(remember { MutableInteractionSource() }, null, onClickLabel = "Close settings", onClick = shut))
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)).clickable(remember { MutableInteractionSource() }, null, onClickLabel = localizedLabel("Close settings"), onClick = shut))
         }
         AnimatedVisibility(page != null, Modifier.align(Alignment.BottomCenter), slideInVertically(tween(260)) { it }, slideOutVertically(tween(200)) { it }) {
             Column(
@@ -97,7 +97,7 @@ private fun AllPage(now: Now, captions: Captions, onPage: (GearPage) -> Unit) {
         Arrangement.spacedBy(18.dp), Alignment.CenterVertically,
     ) {
         Icon(Icons.Rounded.Repeat, null, tint = Ink.Text)
-        Text("Loop this video", Modifier.weight(1f), style = Type.Body)
+        app.bloodytube.ui.SpanishText("Loop this video", Modifier.weight(1f), style = Type.Body)
         Switch(loops, null)
     }
 }
@@ -136,7 +136,7 @@ private fun CaptionsPage(captions: Captions, scope: CoroutineScope, onPage: (Gea
 private fun Heading(name: String, onPage: (GearPage?) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Tap(Icons.AutoMirrored.Rounded.ArrowBack, "Back to settings") { onPage(GearPage.All) }
-        Text(name, Modifier.padding(start = 6.dp), style = Type.Head)
+        app.bloodytube.ui.SpanishText(name, Modifier.padding(start = 6.dp), style = Type.Head)
     }
 }
 
@@ -144,8 +144,8 @@ private fun Heading(name: String, onPage: (GearPage?) -> Unit) {
 private fun Entry(icon: ImageVector, name: String, value: String, onPress: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onPress).padding(horizontal = 20.dp), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) {
         Icon(icon, null, tint = Ink.Text)
-        Text(name, Modifier.weight(1f), style = Type.Body)
-        Text(value, Modifier.widthIn(max = 180.dp), style = Type.Body, color = Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(name, Modifier.weight(1f), style = Type.Body)
+        app.bloodytube.ui.SpanishText(value, Modifier.widthIn(max = 180.dp), style = Type.Body, color = Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Icon(Icons.Rounded.ChevronRight, null, Modifier.size(20.dp), Ink.Faint)
     }
 }
@@ -154,6 +154,6 @@ private fun Entry(icon: ImageVector, name: String, value: String, onPress: () ->
 private fun Choice(name: String, on: Boolean, onPress: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(on, role = Role.RadioButton, onClick = onPress).padding(horizontal = 20.dp), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) {
         if (on) Icon(Icons.Rounded.Check, null, tint = Ink.Bright) else Spacer(Modifier.size(24.dp))
-        Text(name, style = Type.Body, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(name, style = Type.Body, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

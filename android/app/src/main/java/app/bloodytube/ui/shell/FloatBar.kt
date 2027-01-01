@@ -99,6 +99,6 @@ internal fun BarItem(label: String, on: Boolean, modifier: Modifier, sign: @Comp
     Column(modifier.fillMaxHeight(), Arrangement.spacedBy(2.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
         sign(ink)
         // Five names on a narrow phone: the longest gets smaller rather than cut.
-        Text(label, Modifier.padding(horizontal = 5.dp), style = Type.Tiny.copy(lineHeight = 12.sp), color = ink, maxLines = 1, autoSize = TextAutoSize.StepBased(8.sp, 10.sp, 0.25.sp))
+        app.bloodytube.ui.SpanishText(label, Modifier.padding(horizontal = 5.dp), style = Type.Tiny.copy(lineHeight = 12.sp), color = ink, maxLines = 1, autoSize = TextAutoSize.StepBased(8.sp, 10.sp, 0.25.sp))
     }
 }

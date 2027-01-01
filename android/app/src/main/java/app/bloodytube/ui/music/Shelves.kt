@@ -84,7 +84,7 @@ private fun SongColumns(shelf: Shelf, menu: (Track) -> Unit) {
 @Composable
 private fun PlayAll(onPress: () -> Unit) {
     Box(Modifier.heightIn(min = 48.dp).press(onPress = onPress), Alignment.Center) {
-        Text("Play all", Modifier.border(1.dp, Ink.Line, CircleShape).padding(horizontal = 14.dp, vertical = 8.dp), style = Type.Label)
+        app.bloodytube.ui.SpanishText("Play all", Modifier.border(1.dp, Ink.Line, CircleShape).padding(horizontal = 14.dp, vertical = 8.dp), style = Type.Label)
     }
 }
 
@@ -138,7 +138,7 @@ private fun DialKey(pick: Pick, menu: (Track) -> Unit, modifier: Modifier) {
     Box(modifier.aspectRatio(1f).pressOrHold(null, hold) { if (song != null) playOne(song) else if (card != null) Nav.go(Spot.Mix(card)) }) {
         Art(song?.coverAt(px(116)) ?: card?.coverAt(px(116)).orEmpty(), Modifier.fillMaxSize(), RoundedCornerShape(6.dp))
         Box(Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp)).background(shade))
-        Text(song?.title ?: card?.title.orEmpty(), Modifier.align(Alignment.BottomStart).padding(8.dp), style = Type.Small, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(song?.title ?: card?.title.orEmpty(), Modifier.align(Alignment.BottomStart).padding(8.dp), style = Type.Small, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 

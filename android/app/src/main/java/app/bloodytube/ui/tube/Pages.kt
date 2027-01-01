@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import app.bloodytube.data.Keep
 import app.bloodytube.data.YouTube
 import app.bloodytube.engine.Head
@@ -77,8 +78,8 @@ private fun ChannelHead(id: String, head: Head, name: String) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Face(head.face, called, 76.dp)
             Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
-                Text(called, style = Type.Huge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (head.facts.isNotEmpty()) Text(head.facts, style = Type.Small, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                app.bloodytube.ui.SpanishText(called, style = Type.Huge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (head.facts.isNotEmpty()) app.bloodytube.ui.SpanishText(head.facts, style = Type.Small, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
         if (head.about.isNotBlank()) About(head.about)
@@ -89,7 +90,7 @@ private fun ChannelHead(id: String, head: Head, name: String) {
 @Composable
 private fun About(text: String) {
     var open by rememberSaveable { mutableStateOf(false) }
-    Text(
+    app.bloodytube.ui.SpanishText(
         text.trim(), Modifier.fillMaxWidth().clickable(onClickLabel = if (open) "Show less" else "Show all", role = Role.Button) { open = !open }.animateContentSize().padding(vertical = 4.dp),
         style = Type.Body, color = Ink.Dim, maxLines = if (open) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
     )
@@ -103,7 +104,7 @@ private fun Tabs(tabs: List<Tab>, on: String, onPick: (String) -> Unit) {
                 // The first load asks with our own params for Videos, so its tab goes by name.
                 val params = if (tab.name == "Videos") YouTube.VIDEOS_TAB else tab.params
                 Column(Modifier.weight(1f).selectable(params == on, role = Role.Tab) { onPick(params) }.heightIn(min = 48.dp), Arrangement.SpaceBetween, Alignment.CenterHorizontally) {
-                    Text(tab.name, Modifier.padding(top = 15.dp, bottom = 12.dp), style = Type.Label, color = if (params == on) Ink.Text else Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    app.bloodytube.ui.SpanishText(tab.name, Modifier.padding(top = 15.dp, bottom = 12.dp), style = Type.Label, color = if (params == on) Ink.Text else Ink.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                     Box(Modifier.width(44.dp).height(3.dp).background(if (params == on) Ink.Blood else Ink.Back, RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp)))
                 }
             }
@@ -182,11 +183,12 @@ private fun ListHead(id: String, title: String, all: List<Video>, more: Boolean,
 /** The name of a list, how long it lasts, and what can be done with all of it. */
 @Composable
 private fun ListWords(id: String, title: String, videos: List<Video>, more: Boolean, wait: Boolean) {
+    val context = LocalContext.current
     fun play(these: List<Video>) { Play.videos(these, 0); Nav.playerOpen = true }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = Type.Huge, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(title, style = Type.Huge, maxLines = 3, overflow = TextOverflow.Ellipsis)
             val time = lasts(remember(videos) { videos.sumOf { it.lastsMs } })
-            Text(listOf(videosIn(videos.size, more), if (more && time.isNotEmpty()) "$time so far" else time).filter { it.isNotEmpty() }.joinToString(" • "), style = Type.Small)
+            app.bloodytube.ui.SpanishText(listOf(videosIn(context, videos.size, more), if (more && time.isNotEmpty()) "$time so far" else time).filter { it.isNotEmpty() }.joinToString(" • "), style = Type.Small)
         }
         if (videos.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button({ play(videos) }, Modifier.weight(1f), colors = ButtonDefaults.buttonColors(Ink.Text, Ink.Back)) { ListAction(Icons.Rounded.PlayArrow, "Play all") }
@@ -199,5 +201,5 @@ private fun ListWords(id: String, title: String, videos: List<Video>, more: Bool
 private fun ListAction(icon: ImageVector, text: String) {
     Icon(icon, null, Modifier.size(20.dp))
     Spacer(Modifier.width(8.dp))
-    Text(text, style = Type.Label, color = LocalContentColor.current, maxLines = 1)
+    app.bloodytube.ui.SpanishText(text, style = Type.Label, color = LocalContentColor.current, maxLines = 1)
 }

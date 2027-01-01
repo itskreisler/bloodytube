@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about" formatted="false">About</string>
+    <string name="account" formatted="false">Account</string>
+    <string name="add_to_queue" formatted="false">Add to queue</string>
+    <string name="added_to_queue" formatted="false">Added to queue</string>
+    <string name="all" formatted="false">All</string>
+    <string name="apply" formatted="false">Apply</string>
+    <string name="autoplay" formatted="false">Autoplay</string>
+    <string name="back" formatted="false">Back</string>
+    <string name="back_to_settings" formatted="false">Back to settings</string>
+    <string name="blood_effects" formatted="false">Blood effects</string>
+    <string name="blood_when_you_switch_between_video_and_music" formatted="false">Blood when you switch between video and music</string>
+    <string name="bring_your_own_music" formatted="false">Bring your own music</string>
+    <string name="cancel" formatted="false">Cancel</string>
+    <string name="captions" formatted="false">Captions</string>
+    <string name="charts_and_new" formatted="false">Charts and new</string>
+    <string name="change_the_search" formatted="false">Change the search</string>
+    <string name="check_the_spelling_or_try_other_words" formatted="false">Check the spelling or try other words.</string>
+    <string name="check_your_connection" formatted="false">Check your connection.</string>
+    <string name="clear" formatted="false">Clear</string>
+    <string name="clear_history_on_this_phone" formatted="false">Clear history on this phone</string>
+    <string name="clear_history_on_this_phone_28556e" formatted="false">Clear history on this phone?</string>
+    <string name="clear_picture_cache" formatted="false">Clear picture cache</string>
+    <string name="close" formatted="false">Close</string>
+    <string name="close_settings" formatted="false">Close settings</string>
+    <string name="close_sign_in" formatted="false">Close sign-in</string>
+    <string name="close_the_player" formatted="false">Close the player</string>
+    <string name="close_the_video" formatted="false">Close the video</string>
+    <string name="comedy" formatted="false">Comedy</string>
+    <string name="comments" formatted="false">Comments</string>
+    <string name="comments_and_suggestions_come_back_with_the_internet" formatted="false">Comments and suggestions come back with the internet.</string>
+    <string name="could_not_look_for_updates" formatted="false">Could not look for updates</string>
+    <string name="current_song" formatted="false">Current song</string>
+    <string name="description" formatted="false">Description</string>
+    <string name="download" formatted="false">Download</string>
+    <string name="download_all" formatted="false">Download all</string>
+    <string name="downloaded" formatted="false">Downloaded</string>
+    <string name="downloading" formatted="false">Downloading</string>
+    <string name="downloads" formatted="false">Downloads</string>
+    <string name="drag_to_reorder" formatted="false">Drag to reorder</string>
+    <string name="duration" formatted="false">Duration</string>
+    <string name="explore" formatted="false">Explore</string>
+    <string name="features" formatted="false">Features</string>
+    <string name="fill_the_screen" formatted="false">Fill the screen</string>
+    <string name="filters" formatted="false">Filters</string>
+    <string name="filters_some_are_on" formatted="false">Filters, some are on</string>
+    <string name="full_screen" formatted="false">Full screen</string>
+    <string name="gaming" formatted="false">Gaming</string>
+    <string name="go_on_with_another_video_when_one_ends" formatted="false">Go on with another video when one ends</string>
+    <string name="go_to_channel" formatted="false">Go to channel</string>
+    <string name="go_to_home" formatted="false">Go to home</string>
+    <string name="go_to_what_is_on_now" formatted="false">Go to what is on now</string>
+    <string name="hide_replies" formatted="false">Hide replies</string>
+    <string name="history" formatted="false">History</string>
+    <string name="history_and_playlists" formatted="false">History and playlists</string>
+    <string name="history_on_this_phone" formatted="false">History on this phone</string>
+    <string name="home" formatted="false">Home</string>
+    <string name="installing" formatted="false">Installing</string>
+    <string name="keep" formatted="false">Keep</string>
+    <string name="keep_the_sound_going_when_you_leave_the_app_or_turn_the_screen_off" formatted="false">Keep the sound going when you leave the app or turn the screen off</string>
+    <string name="later" formatted="false">Later</string>
+    <string name="leave_full_screen" formatted="false">Leave full screen</string>
+    <string name="library" formatted="false">Library</string>
+    <string name="licences" formatted="false">Licences</string>
+    <string name="live" formatted="false">LIVE</string>
+    <string name="like" formatted="false">Like</string>
+    <string name="liked" formatted="false">Liked</string>
+    <string name="liked_by_the_channel" formatted="false">Liked by the channel</string>
+    <string name="liked_songs" formatted="false">Liked songs</string>
+    <string name="liked_videos" formatted="false">Liked videos</string>
+    <string name="likes" formatted="false">Likes</string>
+    <string name="listen_again" formatted="false">Listen again</string>
+    <string name="live_65c821" formatted="false">Live</string>
+    <string name="live_streams_cannot_be_downloaded" formatted="false">Live streams cannot be downloaded</string>
+    <string name="loading" formatted="false">Loading</string>
+    <string name="loading_comments" formatted="false">Loading comments</string>
+    <string name="look" formatted="false">Look</string>
+    <string name="look_for_updates" formatted="false">Look for updates</string>
+    <string name="loop_this_video" formatted="false">Loop this video</string>
+    <string name="make_it_yours" formatted="false">Make it yours</string>
+    <string name="moods" formatted="false">Moods</string>
+    <string name="more" formatted="false">More</string>
+    <string name="movies" formatted="false">Movies</string>
+    <string name="music" formatted="false">Music</string>
+    <string name="next" formatted="false">Next</string>
+    <string name="next_song" formatted="false">Next song</string>
+    <string name="new_releases" formatted="false">New releases</string>
+    <string name="new_versions_are_also_found_on_their_own" formatted="false">New versions are also found on their own</string>
+    <string name="news" formatted="false">News</string>
+    <string name="no_comments_yet" formatted="false">No comments yet</string>
+    <string name="no_connection_to_youtube" formatted="false">No connection to YouTube</string>
+    <string name="no_connection_to_youtube_music" formatted="false">No connection to YouTube Music</string>
+    <string name="no_description" formatted="false">No description</string>
+    <string name="no_downloaded_songs_yet" formatted="false">No downloaded songs yet</string>
+    <string name="no_downloaded_videos_yet" formatted="false">No downloaded videos yet</string>
+    <string name="no_internet_connection" formatted="false">No internet connection</string>
+    <string name="no_liked_songs_yet" formatted="false">No liked songs yet</string>
+    <string name="no_lyrics_for_this_song" formatted="false">No lyrics for this song</string>
+    <string name="no_lyrics_to_show" formatted="false">No lyrics to show</string>
+    <string name="no_new_videos" formatted="false">No new videos</string>
+    <string name="no_songs_here" formatted="false">No songs here</string>
+    <string name="no_subscriptions_yet" formatted="false">No subscriptions yet</string>
+    <string name="no_videos_here" formatted="false">No videos here</string>
+    <string name="no_videos_here_right_now" formatted="false">No videos here right now</string>
+    <string name="no_videos_yet" formatted="false">No videos yet</string>
+    <string name="normal" formatted="false">Normal</string>
+    <string name="not_enough_room_on_this_phone" formatted="false">Not enough room on this phone</string>
+    <string name="not_liked" formatted="false">Not liked</string>
+    <string name="nothing_found" formatted="false">Nothing found</string>
+    <string name="nothing_found_for_query" formatted="false">Nothing found for “$query”</string>
+    <string name="nothing_here" formatted="false">Nothing here</string>
+    <string name="nothing_here_yet" formatted="false">Nothing here yet</string>
+    <string name="off" formatted="false">Off</string>
+    <string name="open" formatted="false">Open</string>
+    <string name="open_a_channel_and_press_subscribe_to_keep_it_on_this_phone_or_sign_in" formatted="false">Open a channel and press Subscribe to keep it on this phone, or sign in to see the channels you follow on YouTube.</string>
+    <string name="open_on_music" formatted="false">Open on Music</string>
+    <string name="open_phone_settings" formatted="false">Open phone settings</string>
+    <string name="open_the_channel" formatted="false">Open the channel</string>
+    <string name="open_the_menu_of_a_song_and_choose_like" formatted="false">Open the menu of a song and choose Like.</string>
+    <string name="open_the_player" formatted="false">Open the player</string>
+    <string name="open_the_video" formatted="false">Open the video</string>
+    <string name="open_your_account" formatted="false">Open your account</string>
+    <string name="open_your_downloads" formatted="false">Open your downloads</string>
+    <string name="original" formatted="false">Original</string>
+    <string name="pause" formatted="false">Pause</string>
+    <string name="playback" formatted="false">Playback</string>
+    <string name="play" formatted="false">Play</string>
+    <string name="play_again" formatted="false">Play again</string>
+    <string name="play_all" formatted="false">Play all</string>
+    <string name="play_from_here" formatted="false">Play from here</string>
+    <string name="play_next" formatted="false">Play next</string>
+    <string name="play_videos_in_the_background" formatted="false">Play videos in the background</string>
+    <string name="playing_from_your_downloads" formatted="false">Playing from your downloads</string>
+    <string name="playing_from" formatted="false">Playing from</string>
+    <string name="playing_sound_only" formatted="false">Playing sound only</string>
+    <string name="playlists" formatted="false">Playlists</string>
+    <string name="plays_next" formatted="false">Plays next</string>
+    <string name="place_in_the_short" formatted="false">Place in the Short</string>
+    <string name="place_in_the_song" formatted="false">Place in the song</string>
+    <string name="place_in_the_video" formatted="false">Place in the video</string>
+    <string name="podcasts" formatted="false">Podcasts</string>
+    <string name="popularity" formatted="false">Popularity</string>
+    <string name="previous" formatted="false">Previous</string>
+    <string name="previous_song" formatted="false">Previous song</string>
+    <string name="privacy" formatted="false">Privacy</string>
+    <string name="quality" formatted="false">Quality</string>
+    <string name="read_more" formatted="false">Read more</string>
+    <string name="read_the_apache_license_2_0" formatted="false">Read the Apache License 2.0</string>
+    <string name="read_the_description" formatted="false">Read the description</string>
+    <string name="recently_played" formatted="false">Recently played</string>
+    <string name="relevance" formatted="false">Relevance</string>
+    <string name="remove" formatted="false">Remove</string>
+    <string name="remove_download" formatted="false">Remove download</string>
+    <string name="remove_from_queue" formatted="false">Remove from queue</string>
+    <string name="remove_from_this_phone" formatted="false">Remove from this phone</string>
+    <string name="remove_this_playlist" formatted="false">Remove this playlist?</string>
+    <string name="reset" formatted="false">Reset</string>
+    <string name="search" formatted="false">Search</string>
+    <string name="search_filters" formatted="false">Search filters</string>
+    <string name="search_songs_albums_artists" formatted="false">Search songs, albums, artists</string>
+    <string name="search_youtube" formatted="false">Search YouTube</string>
+    <string name="settings" formatted="false">Settings</string>
+    <string name="share" formatted="false">Share</string>
+    <string name="shorts" formatted="false">Shorts</string>
+    <string name="shorts_did_not_load" formatted="false">Shorts did not load</string>
+    <string name="shorts_on" formatted="false">Shorts on</string>
+    <string name="sign_in_to_see_your_playlists_albums_artists_and_liked_songs_until_the" formatted="false">Sign in to see your playlists, albums, artists and liked songs. Until then, songs you like and play are kept on this phone.</string>
+    <string name="show_all" formatted="false">Show all</string>
+    <string name="show_all_comments" formatted="false">Show all comments</string>
+    <string name="show_less" formatted="false">Show less</string>
+    <string name="show_more_replies" formatted="false">Show more replies</string>
+    <string name="show_or_hide_the_controls" formatted="false">Show or hide the controls</string>
+    <string name="show_replies" formatted="false">Show replies</string>
+    <string name="show_the_description" formatted="false">Show the description</string>
+    <string name="show_the_whole_picture" formatted="false">Show the whole picture</string>
+    <string name="shrink_the_video" formatted="false">Shrink the video</string>
+    <string name="shuffle" formatted="false">Shuffle</string>
+    <string name="sign_in" formatted="false">Sign in</string>
+    <string name="sign_in_to_see_your_subscriptions_playlists_and_liked_songs" formatted="false">Sign in to see your subscriptions, playlists and liked songs.</string>
+    <string name="sign_in_with_google" formatted="false">Sign in with Google</string>
+    <string name="sign_in_with_google_to_see_your_subscriptions_playlists_and_history_he" formatted="false">Sign in with Google to see your subscriptions, playlists and history here.</string>
+    <string name="sign_out" formatted="false">Sign out</string>
+    <string name="sign_out_of_your_google_account" formatted="false">Sign out of your Google account?</string>
+    <string name="sign_out_b11555" formatted="false">Sign out?</string>
+    <string name="signed_in" formatted="false">Signed in</string>
+    <string name="signed_in_with_google" formatted="false">Signed in with Google</string>
+    <string name="single_songs" formatted="false">Single songs</string>
+    <string name="single_videos" formatted="false">Single videos</string>
+    <string name="sleep_timer" formatted="false">Sleep timer</string>
+    <string name="something_went_wrong" formatted="false">Something went wrong</string>
+    <string name="song" formatted="false">Song</string>
+    <string name="songs" formatted="false">Songs</string>
+    <string name="songs_to_play_without_internet" formatted="false">Songs to play without internet</string>
+    <string name="sort_by" formatted="false">Sort by</string>
+    <string name="sound_only" formatted="false">Sound only</string>
+    <string name="speed" formatted="false">Speed</string>
+    <string name="sports" formatted="false">Sports</string>
+    <string name="start_radio" formatted="false">Start radio</string>
+    <string name="start_the_app_on_the_music_side" formatted="false">Start the app on the music side</string>
+    <string name="subscribe" formatted="false">Subscribe</string>
+    <string name="subscribed" formatted="false">Subscribed</string>
+    <string name="subscriptions" formatted="false">Subscriptions</string>
+    <string name="switch_to_music" formatted="false">Switch to Music</string>
+    <string name="switch_to_youtube" formatted="false">Switch to YouTube</string>
+    <string name="technology" formatted="false">Technology</string>
+    <string name="that_link" formatted="false">That link</string>
+    <string name="the_best_picture_to_ask_for_higher_uses_more_data" formatted="false">The best picture to ask for. Higher uses more data.</string>
+    <string name="the_channels_you_follow_have_no_videos_to_show" formatted="false">The channels you follow have no videos to show.</string>
+    <string name="the_connection_was_lost" formatted="false">The connection was lost</string>
+    <string name="the_engine_gave_no_answer" formatted="false">The engine gave no answer</string>
+    <string name="the_rest_did_not_load" formatted="false">The rest did not load</string>
+    <string name="the_search_did_not_work" formatted="false">The search did not work</string>
+    <string name="the_sign_in_could_not_be_saved" formatted="false">The sign-in could not be saved</string>
+    <string name="the_sign_in_page_did_not_load" formatted="false">The sign-in page did not load</string>
+    <string name="the_sign_in_window_stopped" formatted="false">The sign-in window stopped</string>
+    <string name="the_update_could_not_be_installed" formatted="false">The update could not be installed</string>
+    <string name="the_update_did_not_load" formatted="false">The update did not load</string>
+    <string name="this_cannot_be_downloaded" formatted="false">This cannot be downloaded</string>
+    <string name="this_cannot_be_undone_history_in_your_google_account_is_not_changed" formatted="false">This cannot be undone. History in your Google account is not changed.</string>
+    <string name="this_did_not_load" formatted="false">This did not load</string>
+    <string name="this_month" formatted="false">This month</string>
+    <string name="this_phone_s_secure_storage_did_not_answer" formatted="false">This phone's secure storage did not answer.</string>
+    <string name="this_stream_has_only_just_ended" formatted="false">This stream has only just ended</string>
+    <string name="this_stream_has_only_just_ended_try_again_later" formatted="false">This stream has only just ended. Try again later</string>
+    <string name="this_video_has_no_captions" formatted="false">This video has no captions</string>
+    <string name="this_week" formatted="false">This week</string>
+    <string name="this_would_not_play" formatted="false">This would not play</string>
+    <string name="this_year" formatted="false">This year</string>
+    <string name="today" formatted="false">Today</string>
+    <string name="top_hits" formatted="false">Top hits</string>
+    <string name="top_result" formatted="false">Top result</string>
+    <string name="travel" formatted="false">Travel</string>
+    <string name="try_again" formatted="false">Try again</string>
+    <string name="try_again_what_did_not_load" formatted="false">Try again what did not load</string>
+    <string name="try_other_words_or_fewer_filters" formatted="false">Try other words or fewer filters.</string>
+    <string name="try_other_words" formatted="false">Try other words.</string>
+    <string name="try_the_download_again" formatted="false">Try the download again</string>
+    <string name="turn_captions_off" formatted="false">Turn captions off</string>
+    <string name="turn_captions_on" formatted="false">Turn captions on</string>
+    <string name="turn_off" formatted="false">Turn off</string>
+    <string name="type" formatted="false">Type</string>
+    <string name="under_3_minutes" formatted="false">Under 3 minutes</string>
+    <string name="unlike" formatted="false">Unlike</string>
+    <string name="unofficial_app" formatted="false">Unofficial app</string>
+    <string name="up_next" formatted="false">Up next</string>
+    <string name="update" formatted="false">Update</string>
+    <string name="upload_date" formatted="false">Upload date</string>
+    <string name="version" formatted="false">Version</string>
+    <string name="very_large" formatted="false">Very large</string>
+    <string name="video" formatted="false">Video</string>
+    <string name="video_quality" formatted="false">Video quality</string>
+    <string name="video_settings" formatted="false">Video settings</string>
+    <string name="videos" formatted="false">Videos</string>
+    <string name="its_downloads_leave_this_phone_what_you_also_downloaded_by_itself_or_i" formatted="false">Its downloads leave this phone. What you also downloaded by itself or in another playlist stays.</string>
+    <string name="videos_you_like_show_here" formatted="false">Videos you like show here</string>
+    <string name="videos_you_watch_show_here" formatted="false">Videos you watch show here</string>
+    <string name="videos_you_watch_show_here_60079b" formatted="false">Videos you watch show here.</string>
+    <string name="videos_you_watch_show_here_they_stay_on_this_phone" formatted="false">Videos you watch show here. They stay on this phone.</string>
+    <string name="view_all" formatted="false">View all</string>
+    <string name="waiting" formatted="false">Waiting</string>
+    <string name="watch_later" formatted="false">Watch later</string>
+    <string name="you" formatted="false">You</string>
+    <string name="you_are_not_signed_in" formatted="false">You are not signed in</string>
+    <string name="you_have_the_newest_version" formatted="false">You have the newest version</string>
+    <string name="your_history_did_not_load" formatted="false">Your history did not load</string>
+    <string name="your_password_goes_straight_to_google_bloodytube_never_sees_it" formatted="false">Your password goes straight to Google. BloodyTube never sees it.</string>
+    <string name="your_phone_does_not_allow_picture_in_picture_for_bloodytube" formatted="false">Your phone does not allow picture-in-picture for BloodyTube.</string>
+    <string name="your_playlists_did_not_load" formatted="false">Your playlists did not load</string>
+    <string name="your_sign_in_downloads_and_settings_stay_as_they_are" formatted="false">Your sign-in, downloads and settings stay as they are.</string>
+    <string name="your_subscriptions_playlists_and_likes_stay_in_your_google_account" formatted="false">Your subscriptions, playlists and likes stay in your Google account.</string>
+    <string name="your_usual_quality" formatted="false">Your usual quality</string>
+    <string name="youtube_did_not_save_this_like" formatted="false">YouTube did not save this like</string>
+    <string name="youtube_has_just_put_this_stream_together_try_again" formatted="false">YouTube has just put this stream together. Try again</string>
+    <string name="youtube_has_no_more_shorts_now" formatted="false">YouTube has no more Shorts now</string>
+    <string name="youtube_is_still_preparing_this_try_again_later" formatted="false">YouTube is still preparing this. Try again later</string>
+    <string name="youtube_suggested_nothing_here" formatted="false">YouTube suggested nothing here</string>
+    <string name="zoomed_to_fill" formatted="false">Zoomed to fill</string>
+    <string name="more_8af5eb" formatted="false">...more</string>
+    <string name="two_x" formatted="false">2x</string>
+    <plurals name="video_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+    <plurals name="song_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <plurals name="reply_count">
+        <item quantity="one">%d reply</item>
+        <item quantity="other">%d replies</item>
+    </plurals>
+    <plurals name="minute_count">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="second_count">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <string name="update_to_dynamic">Update to %1$s</string>
+    <string name="downloading_dynamic">Downloading %1$s</string>
+    <string name="no_videos_for_dynamic">No videos for %1$s</string>
+    <string name="no_songs_for_dynamic">No songs for %1$s</string>
+    <string name="did_not_load_dynamic">%1$s did not load</string>
+    <string name="already_in_your_downloads">Already in your downloads</string>
+    <string name="android_refused_the_update">Android refused the update</string>
+    <string name="android_s_web_view_could_not_go_on">Android's web view could not go on.</string>
+    <string name="google_sign_in_note">Google does not always allow signing in inside another app. You can use BloodyTube without an account.</string>
+    <string name="google_refused_sign_in">Google refused the sign-in window here</string>
+    <string name="reading_the_whole_playlist">Reading the whole playlist</string>
+    <string name="starting">Starting</string>
+    <string name="it_can_be_downloaded_once_youtube_has_put_it_together">It can be downloaded once YouTube has put it together.</string>
+    <string name="press_download_on_playlist">Press Download on a playlist, or in the menu of a song. Downloads play without internet.</string>
+    <string name="press_download_under_video">Press Download under a video or on a playlist. Downloads play without internet.</string>
+    <string name="update_here_dynamic">BloodyTube %1$s is here</string>
+    <string name="more_waiting_dynamic">• %1$d more waiting</string>
+    <string name="download_progress_waiting_dynamic">%1$d%% • %2$d more waiting</string>
+    <string name="up_to_dynamic">Up to %1$dp</string>
+    <string name="download_dynamic">Download %1$s</string>
+    <string name="more_videos_dynamic">%1$d+ videos</string>
+    <string name="more_songs_dynamic">%1$d+ songs</string>
+    <string name="coming_soon_dynamic">%1$d on the way</string>
+    <string name="ready_count_dynamic">%1$d of %2$d ready</string>
+    <string name="failed_count_dynamic">%1$d did not load</string>
+    <string name="so_far_dynamic">%1$s so far</string>
+    <string name="free_space_dynamic">%1$s free on this phone</string>
+    <string name="about_size_dynamic">about %1$s</string>
+    <string name="refused_sign_in_dynamic">%1$s is not part of signing in, so it was not opened.</string>
+    <string name="try_again_failures_dynamic">Try again, %1$d did not load</string>
+    <string name="usual_quality_dynamic">%1$dp (your usual)</string>
+    <string name="duration_hours_minutes">%1$d hr %2$d min</string>
+    <string name="cancel_the_download" formatted="false">Cancel the download</string>
+    <string name="creative_commons" formatted="false">Creative Commons</string>
+    <string name="end_of_song" formatted="false">End of song</string>
+    <string name="fonts_and_libraries_used_here" formatted="false">Fonts and libraries used here</string>
+    <string name="move_down" formatted="false">Move down</string>
+    <string name="move_up" formatted="false">Move up</string>
+    <string name="new_videos_from_subscriptions_show_here" formatted="false">New videos from your subscriptions show here.</string>
+    <string name="over_20_minutes" formatted="false">Over 20 minutes</string>
+    <string name="pull_down_to_look_again" formatted="false">Pull down to look again.</string>
+    <string name="remove_this_playlist_from_the_phone" formatted="false">Remove this playlist from the phone</string>
+    <string name="sand_waves" formatted="false">Sand waves</string>
+    <string name="secure_connection" formatted="false">Secure connection</string>
+    <string name="see_what_is_new_and_install_it" formatted="false">See what is new and install it</string>
+    <string name="see_your_subscriptions_playlists_and_likes" formatted="false">See your subscriptions, playlists and likes</string>
+    <string name="shrink_video_when_leaving_app" formatted="false">Shrink the video into a small window when you leave the app</string>
+    <string name="still_reading_the_list" formatted="false">Still reading the list</string>
+    <string name="three_to_twenty_minutes" formatted="false">3 - 20 minutes</string>
+    <string name="grains_around_disc_move_with_music" formatted="false">Grains around the disc that move with the music</string>
+    <string name="up_next_heading" formatted="false">UP NEXT</string>
+    <string name="remove_recent_search_dynamic">Remove %1$s from recent searches</string>
+    <string name="at_time_dynamic">At %1$s</string>
+    <string name="moods_did_not_load_dynamic">Moods did not load. %1$s</string>
+    <string name="remove_like" formatted="false">Remove like</string>
+    <string name="repeat_is_off" formatted="false">Repeat is off</string>
+    <string name="repeating_the_queue" formatted="false">Repeating the queue</string>
+    <string name="repeating_this_song" formatted="false">Repeating this song</string>
+    <string name="shuffle_is_off" formatted="false">Shuffle is off</string>
+    <string name="shuffle_is_on" formatted="false">Shuffle is on</string>
+    <string name="when_stream_is_over_it_can_be" formatted="false">When the stream is over, it can be.</string>
+    <string name="go_to_dynamic">Go to %1$s</string>
+    <plurals name="hour_count">
+        <item quantity="one">%d hr</item>
+        <item quantity="other">%d hr</item>
+    </plurals>
+    <plurals name="minute_short_count">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="second_short_count">
+        <item quantity="one">%d sec</item>
+        <item quantity="other">%d sec</item>
+    </plurals>
+</resources>

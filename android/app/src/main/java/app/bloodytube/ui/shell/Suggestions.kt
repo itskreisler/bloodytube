@@ -57,7 +57,7 @@ private fun Idea(text: String, typed: String, onPress: () -> Unit, onFill: () ->
             val same = if (text.startsWith(typed, true)) typed.length else 0
             buildAnnotatedString { append(text.take(same)); withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(text.drop(same)) } }
         }
-        Text(shown, Modifier.weight(1f), style = Type.Body, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(shown, Modifier.weight(1f), style = Type.Body, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Tap(Icons.Rounded.NorthWest, "Put $text into the search", size = 18.dp, tint = Ink.Faint, onPress = onFill)
     }
 }

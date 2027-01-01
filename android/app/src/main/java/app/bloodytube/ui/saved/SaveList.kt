@@ -71,7 +71,7 @@ internal fun SaveListButton(id: String, title: String, videos: List<Video>, wait
         Button(press, Modifier.fillMaxWidth(), !wait && some.isNotEmpty(), colors = ButtonDefaults.buttonColors(Ink.Chip, if (state.whole) Ink.Bright else Ink.Text, Ink.Chip, Ink.Dim)) {
             Icon(state.sign, null, Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
-            Text(if (wait) "Reading the whole playlist" else state.says, style = Type.Label, color = LocalContentColor.current, maxLines = 1)
+            app.bloodytube.ui.SpanishText(if (wait) "Reading the whole playlist" else state.says, style = Type.Label, color = LocalContentColor.current, maxLines = 1)
         }
     }
     if (open) ListSheet(id, title, some) { open = false }
@@ -91,13 +91,13 @@ private fun ListSheet(id: String, title: String, videos: List<Video>, onGone: ()
     val usual = sizes.firstOrNull { it.first <= Settings.tallest.value }?.first ?: 360
     ModalBottomSheet(onGone, sheetState = sheet, containerColor = Ink.Raised, contentColor = Ink.Text) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 12.dp)) {
-            Text("Download ${videosIn(new.size)}", Modifier.padding(horizontal = 24.dp), style = Type.Title)
-            Text("${sizeOf(Saves.room)} free on this phone", Modifier.padding(horizontal = 24.dp, vertical = 4.dp), style = Type.Small)
+            app.bloodytube.ui.SpanishText("Download ${videosIn(context, new.size)}", Modifier.padding(horizontal = 24.dp), style = Type.Title)
+            app.bloodytube.ui.SpanishText("${sizeOf(Saves.room)} free on this phone", Modifier.padding(horizontal = 24.dp, vertical = 4.dp), style = Type.Small)
             for ((h, rate) in sizes) {
                 val about = if (seconds > 0) "about ${sizeOf((seconds * rate * 125_000).toLong())}" else ""
                 Line(Icons.Rounded.Download, "${h}p" + if (h == usual) " (your usual)" else "", about) {
                     Saves.videoPack(id, title, "", videos, h)
-                    tell(context, "Downloading ${videosIn(new.size)}")
+                    tell(context, "Downloading ${videosIn(context, new.size)}")
                     scope.launch { sheet.hide() }.invokeOnCompletion { onGone() }
                 }
             }

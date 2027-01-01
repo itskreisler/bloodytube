@@ -70,7 +70,7 @@ internal fun CueLines(captions: Captions, place: Place, big: Boolean, modifier: 
     val line by remember(cues) { derivedStateOf { val t = place.at; cues.lastOrNull { t >= it.atMs && t < it.endMs }?.text.orEmpty() } }
     if (line.isBlank()) return
     val size = if (big) 18.sp else 14.sp
-    Text(
+    app.bloodytube.ui.SpanishText(
         line, modifier.background(Color.Black.copy(alpha = 0.76f), RoundedCornerShape(4.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
         style = Type.Label.copy(fontSize = size, lineHeight = size * 1.3f), color = Color.White, textAlign = TextAlign.Center,
     )

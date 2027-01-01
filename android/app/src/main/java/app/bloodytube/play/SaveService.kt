@@ -32,7 +32,7 @@ class SaveService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        notes.createNotificationChannel(NotificationChannel(CHANNEL, "Downloads", NotificationManager.IMPORTANCE_LOW))
+        notes.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.downloads), NotificationManager.IMPORTANCE_LOW))
         last = startId
         val first = note("Downloading", 0f)
         try {
@@ -142,8 +142,10 @@ class SaveService : Service() {
     private fun note(title: String, part: Float): Notification {
         val open = PendingIntent.getActivity(this, 1, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val left = Saves.all.value.count { it.step == Step.Waiting }
-        return Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.logo_mono).setContentTitle(title.ifEmpty { "Downloading" })
-            .setContentText("${(part * 100).toInt()}%" + if (left > 0) " • $left more waiting" else "").setProgress(100, (part * 100).toInt(), part == 0f)
+        val percent = (part * 100).toInt()
+        val progress = if (left > 0) getString(R.string.download_progress_waiting_dynamic, percent, left) else "$percent%"
+        return Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.logo_mono).setContentTitle(title.ifEmpty { getString(R.string.downloading) })
+            .setContentText(progress).setProgress(100, percent, part == 0f)
             .setOngoing(true).setOnlyAlertOnce(true).setContentIntent(open).build()
     }
 

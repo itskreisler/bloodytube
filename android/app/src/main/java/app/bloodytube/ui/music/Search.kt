@@ -91,12 +91,13 @@ fun MusicSearch() {
 
 @Composable
 private fun Field(text: TextFieldValue, onText: (TextFieldValue) -> Unit, modifier: Modifier, onSearch: () -> Unit) {
+    val searchLabel = localizedLabel("Search songs, albums, artists")
     BasicTextField(
-        text, onText, modifier.semantics { contentDescription = "Search songs, albums, artists" }, textStyle = Type.Head, singleLine = true, cursorBrush = SolidColor(Ink.Bright),
+        text, onText, modifier.semantics { contentDescription = searchLabel }, textStyle = Type.Head, singleLine = true, cursorBrush = SolidColor(Ink.Bright),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { onSearch() }),
     ) { field ->
         Box(Modifier.heightIn(min = 48.dp).background(Ink.Chip, RoundedCornerShape(12.dp)).padding(horizontal = 14.dp), Alignment.CenterStart) {
-            if (text.text.isEmpty()) Text("Search songs, albums, artists", style = Type.Body, color = Ink.Faint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (text.text.isEmpty()) app.bloodytube.ui.SpanishText("Search songs, albums, artists", style = Type.Body, color = Ink.Faint, maxLines = 1, overflow = TextOverflow.Ellipsis)
             field()
         }
     }
@@ -106,7 +107,7 @@ private fun Field(text: TextFieldValue, onText: (TextFieldValue) -> Unit, modifi
 private fun Recent(text: String, onPress: () -> Unit, onRemove: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onPress).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Rounded.History, null, Modifier.size(22.dp), Ink.Dim)
-        Text(text, Modifier.weight(1f).padding(horizontal = 16.dp), style = Type.Body, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        app.bloodytube.ui.SpanishText(text, Modifier.weight(1f).padding(horizontal = 16.dp), style = Type.Body, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Tap(Icons.Rounded.Close, "Remove $text", size = 20.dp, tint = Ink.Dim, onPress = onRemove)
     }
 }

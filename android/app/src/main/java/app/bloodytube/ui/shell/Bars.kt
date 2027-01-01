@@ -56,9 +56,9 @@ fun TopBar(modifier: Modifier = Modifier) {
 private fun Asked(query: String, modifier: Modifier, onChange: () -> Unit, end: (@Composable () -> Unit)? = null) {
     Row(modifier.padding(end = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
         Box(Modifier.heightIn(min = 48.dp).press("Go to home") { Nav.open(Nav.tabs.first()) }, Alignment.Center) { SideMark(Nav.side, 22.dp) }
-        Row(Modifier.weight(1f).height(40.dp).clip(CircleShape).background(Ink.Chip).clickable(onClickLabel = "Change the search", role = Role.Button, onClick = onChange).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f).height(40.dp).clip(CircleShape).background(Ink.Chip).clickable(onClickLabel = localizedLabel("Change the search"), role = Role.Button, onClick = onChange).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Search, null, Modifier.size(19.dp), Ink.Dim)
-            Text(query, Modifier.weight(1f).padding(start = 8.dp, end = if (end == null) 14.dp else 0.dp), style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            app.bloodytube.ui.SpanishText(query, Modifier.weight(1f).padding(start = 8.dp, end = if (end == null) 14.dp else 0.dp), style = Type.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
             end?.invoke()
         }
     }

@@ -144,7 +144,7 @@ private fun Faces(channels: List<Video>) {
         items(channels, { it.id }) {
             Column(Modifier.width(76.dp).press { open(it) }.padding(horizontal = 4.dp), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
                 Face(it.face, it.title, 56.dp)
-                Text(it.title, style = Type.Tiny, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                app.bloodytube.ui.SpanishText(it.title, style = Type.Tiny, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
             }
         }
     }

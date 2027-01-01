@@ -10,8 +10,8 @@ priv const PHONE_VERSION: str = "7.21.50"
 priv struct WebClient {
     clientName: str = "WEB_REMIX"
     clientVersion: str = "1.20261201.01.00"
-    hl: str = "en"
-    gl: str = "US"
+    hl: str = "es"
+    gl: str = "ES"
 }
 
 @derive(std.Json)
@@ -90,8 +90,8 @@ priv struct PlayerClient {
     deviceModel: str = "RealityDevice14,1"
     osName: str = "visionOS"
     osVersion: str = "1.3.21O771"
-    hl: str = "en"
-    gl: str = "US"
+    hl: str = "es"
+    gl: str = "ES"
     visitorData: str
 }
 
