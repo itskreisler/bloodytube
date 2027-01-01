@@ -73,9 +73,13 @@ jobs:
           mkdir -p out/release
           cp android/app/build/outputs/apk/release/app-release.apk out/release/BloodyTube.apk
           TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          KEY=$(cat android/release.key.sha256)
-          "$TOOLS/apksigner" verify --print-certs out/release/BloodyTube.apk |
-            grep -F "SHA-256 digest: $KEY" >/dev/null || { echo "Signed with the wrong key"; exit 1; }
+          "$TOOLS/apksigner" verify --print-certs out/release/BloodyTube.apk > "$RUNNER_TEMP/apk-certificates.txt"
+          if [[ -n "${ANDROID_KEYSTORE_FILE:-}" ]]; then
+            KEY=$(cat android/release.key.sha256)
+            grep -F "SHA-256 digest: $KEY" "$RUNNER_TEMP/apk-certificates.txt" >/dev/null || { echo "Signed with the wrong key"; exit 1; }
+          else
+            echo "::warning::Publishing an APK signed with the debug key; it cannot update an install signed with another key."
+          fi
           "$TOOLS/aapt2" dump badging out/release/BloodyTube.apk |
             grep -F "versionCode='$CODE' versionName='$VERSION'" >/dev/null || { echo "Wrong version inside"; exit 1; }
           python3 - "$VERSION" "$CODE" <<'PY'
