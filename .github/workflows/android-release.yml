@@ -39,7 +39,7 @@ jobs:
         with:
           packages: platform-tools
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
+        run: sdkmanager --channel=3 "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
       - name: Install Blood
         run: |
           curl -fsSL "https://github.com/anomalyco/blood/raw/v$BLOOD_VERSION/tools/install/install.sh" | sh -s -- --version "$BLOOD_VERSION"
@@ -72,6 +72,12 @@ jobs:
             -Papp.feed="https://github.com/$REPOSITORY/releases"
           mkdir -p out/release
           cp android/app/build/outputs/apk/release/app-release.apk out/release/BloodyTube.apk
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          KEY=$(cat android/release.key.sha256)
+          "$TOOLS/apksigner" verify --print-certs out/release/BloodyTube.apk |
+            grep -F "SHA-256 digest: $KEY" >/dev/null || { echo "Signed with the wrong key"; exit 1; }
+          "$TOOLS/aapt2" dump badging out/release/BloodyTube.apk |
+            grep -F "versionCode='$CODE' versionName='$VERSION'" >/dev/null || { echo "Wrong version inside"; exit 1; }
           python3 - "$VERSION" "$CODE" <<'PY'
           import hashlib, json, pathlib, sys
           version, code = sys.argv[1], int(sys.argv[2])
