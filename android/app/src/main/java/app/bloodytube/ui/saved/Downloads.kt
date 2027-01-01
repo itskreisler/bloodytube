@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.bloodytube.data.Side
+import app.bloodytube.R
 import app.bloodytube.play.Pack
 import app.bloodytube.play.Play
 import app.bloodytube.play.Saved

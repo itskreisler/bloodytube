@@ -33,6 +33,7 @@ import app.bloodytube.data.Who
 import app.bloodytube.data.YouTube
 import app.bloodytube.engine.Card
 import app.bloodytube.engine.Track
+import app.bloodytube.R
 import app.bloodytube.ui.*
 
 private enum class Kind { Playlists, Songs, Artists, Albums }
