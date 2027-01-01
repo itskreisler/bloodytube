@@ -125,7 +125,7 @@ private fun signedIn(app: Context, visit: Visit): Boolean {
     forgetVisit()
     afterwards.launch { Account.refresh() }
     leave()
-    Toast.makeText(app, app.bloodytube.ui.localized(app, "Signed in"), Toast.LENGTH_SHORT).show()
+    Toast.makeText(app, localized(app, "Signed in"), Toast.LENGTH_SHORT).show()
     return true
 }
 

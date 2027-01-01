@@ -11,6 +11,7 @@ import app.bloodytube.data.Keep
 import app.bloodytube.data.YouTube
 import app.bloodytube.engine.Track
 import app.bloodytube.engine.Trouble
+import app.bloodytube.ui.localized
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,7 +35,7 @@ internal object Likes {
         scope.launch {
             try { YouTube.rate(track.id, on) } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 if (Keep.likedSongs.value.any { it.id == track.id } == on) Keep.likeSong(track, !on)
-                Toast.makeText(app, app.bloodytube.ui.localized(app, (e as? Trouble)?.message ?: "YouTube did not save this like"), Toast.LENGTH_LONG).show()
+                Toast.makeText(app, localized(app, (e as? Trouble)?.message ?: "YouTube did not save this like"), Toast.LENGTH_LONG).show()
             }
         }
     }
