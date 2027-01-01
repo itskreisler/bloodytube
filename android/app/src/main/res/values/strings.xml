@@ -220,7 +220,7 @@
     <string name="this_cannot_be_undone_history_in_your_google_account_is_not_changed" formatted="false">This cannot be undone. History in your Google account is not changed.</string>
     <string name="this_did_not_load" formatted="false">This did not load</string>
     <string name="this_month" formatted="false">This month</string>
-    <string name="this_phone_s_secure_storage_did_not_answer" formatted="false">This phone's secure storage did not answer.</string>
+    <string name="this_phone_s_secure_storage_did_not_answer" formatted="false">This phone\'s secure storage did not answer.</string>
     <string name="this_stream_has_only_just_ended" formatted="false">This stream has only just ended</string>
     <string name="this_stream_has_only_just_ended_try_again_later" formatted="false">This stream has only just ended. Try again later</string>
     <string name="this_video_has_no_captions" formatted="false">This video has no captions</string>
@@ -305,7 +305,7 @@
     <string name="did_not_load_dynamic">%1$s did not load</string>
     <string name="already_in_your_downloads">Already in your downloads</string>
     <string name="android_refused_the_update">Android refused the update</string>
-    <string name="android_s_web_view_could_not_go_on">Android's web view could not go on.</string>
+    <string name="android_s_web_view_could_not_go_on">Android\'s web view could not go on.</string>
     <string name="google_sign_in_note">Google does not always allow signing in inside another app. You can use BloodyTube without an account.</string>
     <string name="google_refused_sign_in">Google refused the sign-in window here</string>
     <string name="reading_the_whole_playlist">Reading the whole playlist</string>
