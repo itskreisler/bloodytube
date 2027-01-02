@@ -13,11 +13,12 @@ test "parses recorded search fixture" {
     }
 }
 
-test "video playback asks the web client for multilingual audio formats" {
+test "video playback uses the VISIONOS client and user agent" {
     let body = player_body("guest", "video")
-    assert body.contains("\"clientName\":\"WEB\"")
-    assert body.contains("\"clientVersion\":\"2.20261201.01.00\"")
-    assert PLAYER_UA == WEB_UA
+    assert body.contains("\"clientName\":\"VISIONOS\"")
+    assert body.contains("\"clientVersion\":\"0.1\"")
+    assert body.contains("\"deviceModel\":\"RealityDevice14,1\"")
+    assert PLAYER_UA.contains("Version/18.0 Safari/605.1.15")
 }
 
 test "parses recorded home playlists as cards with covers" {
