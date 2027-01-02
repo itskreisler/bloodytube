@@ -41,7 +41,7 @@ import app.bloodytube.ui.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-internal enum class GearPage { All, Quality, Speed, Captions }
+internal enum class GearPage { All, Quality, Speed, Captions, Audio }
 
 private val SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
 private fun speedName(x: Float) = if (x == 1f) "Normal" else "${x.toString().removeSuffix(".0")}x"
@@ -68,6 +68,7 @@ internal fun Gear(page: GearPage?, now: Now, captions: Captions, scope: Coroutin
                     GearPage.Quality -> QualityPage(now, onPage)
                     GearPage.Speed -> SpeedPage(now, onPage)
                     GearPage.Captions -> CaptionsPage(captions, scope, onPage)
+                    GearPage.Audio -> AudioPage(now, onPage)
                 } }
             }
         }
@@ -91,6 +92,11 @@ private fun AllPage(now: Now, captions: Captions, onPage: (GearPage) -> Unit) {
     if (film != null && film.heights.isNotEmpty() && !now.pictureOff) Entry(Icons.Rounded.HighQuality, "Quality", "${tall(film)}p") { onPage(GearPage.Quality) }
     Entry(Icons.Rounded.Speed, "Speed", speedName(now.speed)) { onPage(GearPage.Speed) }
     Entry(Icons.Rounded.ClosedCaption, "Captions", captions.chosen?.name ?: "Off") { onPage(GearPage.Captions) }
+    val audio = now.item?.let { Reels.audioTracks(it.id) }.orEmpty()
+    if (audio.size > 1) {
+        val current = now.item?.let { Reels.chosenAudio(it.id) }
+        Entry(Icons.Rounded.Audiotrack, "Audio", current?.let { it.name.ifEmpty { it.language.ifEmpty { "Original" } } }.orEmpty()) { onPage(GearPage.Audio) }
+    }
     val loops = now.repeat == Player.REPEAT_MODE_ONE
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp).toggleable(loops, role = Role.Switch) { Play.repeat(if (it) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF) }.padding(horizontal = 20.dp),
@@ -129,6 +135,19 @@ private fun CaptionsPage(captions: Captions, scope: CoroutineScope, onPage: (Gea
             Choice("Off", captions.chosen == null) { scope.launch { captions.choose(null) }; onPage(null) }
             tracks.forEach { t -> Choice(t.name.ifEmpty { t.lang }, captions.chosen == t) { scope.launch { captions.choose(t) }; onPage(null) } }
         }
+    }
+}
+
+@Composable
+private fun AudioPage(now: Now, onPage: (GearPage?) -> Unit) {
+    Heading("Audio", onPage)
+    val id = now.item?.id ?: return
+    val tracks = Reels.audioTracks(id)
+    if (tracks.isEmpty()) return Notice("No alternate audio tracks")
+    val chosen = Reels.chosenAudio(id)
+    tracks.forEach { track ->
+        val name = track.name.ifEmpty { track.language.ifEmpty { "Original" } }
+        Choice(name, track.id == chosen?.id) { if (track.id != chosen?.id) Play.audio(track); onPage(null) }
     }
 }
 

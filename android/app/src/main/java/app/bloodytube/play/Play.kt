@@ -16,6 +16,7 @@ import app.bloodytube.data.Keep
 import app.bloodytube.data.Settings
 import app.bloodytube.data.Side
 import app.bloodytube.data.YouTube
+import app.bloodytube.engine.AudioTrack
 import app.bloodytube.engine.Track
 import app.bloodytube.engine.Trouble
 import app.bloodytube.engine.Video
@@ -192,6 +193,16 @@ object Play {
     fun seek(ms: Long) { controllerNow.value?.seekTo(ms.coerceAtLeast(0)) }
     fun skip(ms: Long) = seek((positionMs + ms).coerceAtMost(nowIs.value.durationMs))
     fun speed(x: Float) { controllerNow.value?.setPlaybackSpeed(x) }
+    fun audio(track: AudioTrack) {
+        val c = controllerNow.value ?: return
+        val n = nowIs.value
+        val item = n.item?.takeIf { it.side == Side.Tube } ?: return
+        Reels.chooseAudio(item.id, track)
+        val at = c.currentPosition
+        val was = c.playWhenReady
+        c.setMediaItems(n.queue.map { it.item() }, n.index, at)
+        c.prepare(); c.playWhenReady = was
+    }
     fun shuffle(on: Boolean) { controllerNow.value?.shuffleModeEnabled = on }
     fun repeat(mode: Int) { controllerNow.value?.repeatMode = mode }
     fun close() { controllerNow.value?.run { if (currentMediaItem?.playing()?.short == true) repeatMode = Player.REPEAT_MODE_OFF; stop(); clearMediaItems() } }

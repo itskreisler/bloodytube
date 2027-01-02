@@ -56,6 +56,20 @@ test "a film carries the sound beside the picture" {
     assert film.picture.duration_ms == 20_000
 }
 
+test "a film lists one best stream for each audio language" {
+    let raw = film_answer([
+        format(137, "video/mp4; codecs='avc1.640028'", 1920, 1080, 30),
+        "{\"url\":\"https://x.invalid/en-low?clen=9\",\"mimeType\":\"audio/mp4\",\"bitrate\":64000,\"audioTrack\":{\"id\":\"en.2\",\"languageCode\":\"en\",\"displayName\":\"English\",\"audioIsDefault\":true}}",
+        "{\"url\":\"https://x.invalid/es?clen=9\",\"mimeType\":\"audio/mp4\",\"bitrate\":128000,\"audioTrack\":{\"id\":\"es.1\",\"languageCode\":\"es\",\"displayName\":{\"simpleText\":\"Spanish\"},\"audioIsDefault\":false}}",
+        "{\"url\":\"https://x.invalid/en-high?clen=9\",\"mimeType\":\"audio/mp4\",\"bitrate\":192000,\"audioTrack\":{\"id\":\"en.2\",\"languageCode\":\"en\",\"displayName\":\"English\",\"audioIsDefault\":true}}",
+    ])
+    let .Some(film) = parse_film(raw.view_of(), "ua", 1080) else { assert false; return }
+    assert film.audio_tracks.len() == 2
+    assert film.audio_tracks[0].id == "en.2" && film.audio_tracks[0].language == "en"
+    assert film.audio_tracks[0].name == "English" && film.audio_tracks[0].is_default && film.audio_tracks[0].stream.url.contains("en-high")
+    assert film.audio_tracks[1].id == "es.1" && film.audio_tracks[1].language == "es" && film.audio_tracks[1].name == "Spanish"
+}
+
 test "a film without sound still plays and hdr or av1 alone is refused" {
     let mute = film_answer([format(136, "video/mp4; codecs='avc1.4d401f'", 1280, 720, 30)])
     let .Some(film) = parse_film(mute.view_of(), "ua", 1080) else { assert false; return }

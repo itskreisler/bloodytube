@@ -6,6 +6,7 @@
     <string name="added_to_queue" formatted="false">Añadido a la cola</string>
     <string name="all" formatted="false">Todo</string>
     <string name="apply" formatted="false">Aplicar</string>
+    <string name="audio" formatted="false">Audio</string>
     <string name="autoplay" formatted="false">Reproducción automática</string>
     <string name="back" formatted="false">Atrás</string>
     <string name="back_to_settings" formatted="false">Volver a los ajustes</string>
@@ -91,6 +92,7 @@
     <string name="news" formatted="false">Noticias</string>
     <string name="no_comments_yet" formatted="false">Aún no hay comentarios</string>
     <string name="no_connection_to_youtube" formatted="false">Sin conexión con YouTube</string>
+    <string name="no_alternate_audio_tracks" formatted="false">No hay otras pistas de audio</string>
     <string name="no_connection_to_youtube_music" formatted="false">Sin conexión con YouTube Music</string>
     <string name="no_description" formatted="false">Sin descripción</string>
     <string name="no_downloaded_songs_yet" formatted="false">Aún no hay canciones descargadas</string>

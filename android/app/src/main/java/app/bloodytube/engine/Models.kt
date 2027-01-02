@@ -49,7 +49,11 @@ data class Lyrics(val text: String, val lines: List<LyricLine>, val source: Stri
 data class Profile(val name: String = "", val handle: String = "", val photo: String = "")
 
 data class Stream(val url: String, val userAgent: String, val mime: String, val bitrate: Long, val durationMs: Long, val expiresInS: Long)
-data class Film(val picture: Stream, val sound: Stream, val width: Int, val height: Int, val fps: Int, val heights: List<Int>, val live: String = "", val ended: Boolean = false)
+data class AudioTrack(val id: String, val language: String, val name: String, val isDefault: Boolean, val stream: Stream)
+data class Film(
+    val picture: Stream, val sound: Stream, val audioTracks: List<AudioTrack>, val width: Int, val height: Int, val fps: Int,
+    val heights: List<Int>, val live: String = "", val ended: Boolean = false,
+)
 
 private val size = Regex("=w\\d+-h\\d+")
 internal fun sized(url: String, px: Int): String = url.replace(size, "=w$px-h$px")
@@ -79,7 +83,8 @@ internal fun JSONObject.songs() = Songs(optJSONArray("tracks").read { it.track()
 internal fun JSONObject.lyrics() = Lyrics(s("text"), optJSONArray("lines").read { LyricLine(it.optLong("at_ms"), it.s("text")) }, s("source"))
 internal fun JSONObject.profile() = Profile(s("name"), s("handle"), s("photo_url"))
 internal fun JSONObject.stream() = Stream(s("url"), s("user_agent"), s("mime"), optLong("bitrate"), optLong("duration_ms"), optLong("expires_at_s"))
+private fun JSONObject.audioTrack() = AudioTrack(s("id"), s("language"), s("name"), optBoolean("is_default"), getJSONObject("stream").stream())
 internal fun JSONObject.film() = Film(
-    getJSONObject("picture").stream(), getJSONObject("sound").stream(), optInt("width"), optInt("height"), optInt("fps"),
+    getJSONObject("picture").stream(), getJSONObject("sound").stream(), optJSONArray("audio_tracks").read { it.audioTrack() }, optInt("width"), optInt("height"), optInt("fps"),
     optJSONArray("heights").let { a -> if (a == null) emptyList() else List(a.length()) { a.getInt(it) } }, s("live"), optBoolean("ended"),
 )

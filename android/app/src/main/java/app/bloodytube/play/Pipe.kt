@@ -11,6 +11,7 @@ import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.TransferListener
 import app.bloodytube.data.Settings
 import app.bloodytube.engine.Engine
+import app.bloodytube.engine.AudioTrack
 import app.bloodytube.engine.Film
 import app.bloodytube.engine.Stream
 import app.bloodytube.engine.Trouble
@@ -18,6 +19,7 @@ import app.bloodytube.engine.film
 import app.bloodytube.engine.stream
 import org.json.JSONObject
 import java.io.IOException
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 /** Finds stream addresses when the player needs them and remembers them until YouTube lets them expire. */
@@ -27,18 +29,51 @@ object Reels {
     private val sounds = ConcurrentHashMap<String, Held<Stream>>()
     private val refused: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val locks = ConcurrentHashMap<String, Any>()
+    private val audioChoices = ConcurrentHashMap<String, String>()
     private lateinit var prefs: SharedPreferences
     /** YouTube's pass for someone not signed in. Kept, so the first video after a start is found sooner. */
     @Volatile private var guest = ""
+    @Volatile private var preferredAudioLanguage = ""
 
     fun open(context: Context) {
         prefs = context.getSharedPreferences("reels", Context.MODE_PRIVATE)
         guest = prefs.getString("guest", "").orEmpty()
+        preferredAudioLanguage = prefs.getString("audio_language", "").orEmpty()
+            .ifEmpty { context.resources.configuration.locales[0]?.language ?: Locale.getDefault().language }
     }
 
     private fun keep(pass: String) { if (pass != guest) { guest = pass; prefs.edit().putString("guest", pass).apply() } }
 
     fun filmNow(id: String): Film? = films[id]?.it
+    fun audioTracks(id: String): List<AudioTrack> =
+        if (Saves.ready(Side.Tube, id) != null) emptyList() else filmNow(id)?.takeUnless { it.live.isNotEmpty() || it.ended }?.audioTracks.orEmpty()
+
+    fun chosenAudio(id: String): AudioTrack? {
+        val film = filmNow(id) ?: return null
+        val all = audioTracks(id)
+        val preferredName = Locale.forLanguageTag(preferredAudioLanguage).getDisplayLanguage(Locale.ENGLISH)
+        return audioChoices[id]?.let { key -> all.firstOrNull { it.id == key } }
+            ?: all.firstOrNull {
+                preferredAudioLanguage.isNotEmpty() &&
+                    (it.language.substringBefore('-').equals(preferredAudioLanguage, true) || (preferredName.isNotEmpty() && it.name.startsWith(preferredName, true)))
+            }
+            ?: all.firstOrNull { it.stream.url == film.sound.url }
+            ?: all.firstOrNull { it.isDefault }
+            ?: all.firstOrNull()
+    }
+
+    fun chooseAudio(id: String, track: AudioTrack) {
+        audioChoices[id] = track.id
+        if (track.language.isNotEmpty()) {
+            preferredAudioLanguage = track.language.substringBefore('-')
+            prefs.edit().putString("audio_language", preferredAudioLanguage).apply()
+        }
+    }
+
+    fun heard(id: String): Stream {
+        val film = film(id)
+        return chosenAudio(id)?.stream ?: film.sound
+    }
 
     fun film(id: String): Film = held(films, id) {
         val got = Engine.askNow("film", mapOf("id" to id, "guest" to guest, "params" to way(id), "tallest" to Settings.tallest.value)) as JSONObject
@@ -102,7 +137,7 @@ class Pipe(private val http: HttpDataSource) : DataSource {
         val u = uri ?: throw IOException("nothing to open")
         val id = u.lastPathSegment.orEmpty()
         return try {
-            when (u.host) { "picture" -> Reels.film(id).picture; "heard" -> Reels.film(id).sound; else -> Reels.sound(id) }
+            when (u.host) { "picture" -> Reels.film(id).picture; "heard" -> Reels.heard(id); else -> Reels.sound(id) }
         } catch (e: Trouble) { throw IOException(e.message, e) }
     }
 

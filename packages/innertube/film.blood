@@ -1,9 +1,19 @@
 namespace innertube
 
 @derive(Eq, std.Json)
+pub struct AudioTrack {
+    pub id: str = ""
+    pub language: str = ""
+    pub name: str = ""
+    pub is_default: bool = false
+    pub stream: core.StreamInfo = core.StreamInfo {}
+}
+
+@derive(Eq, std.Json)
 pub struct Film {
     pub picture: core.StreamInfo = core.StreamInfo {}
     pub sound: core.StreamInfo = core.StreamInfo {}
+    pub audio_tracks: Vec<AudioTrack> = []
     pub width: u64 = 0
     pub height: u64 = 0
     pub fps: u64 = 0
@@ -82,6 +92,7 @@ pub fn parse_film(raw: [u8], ua: str, tallest: u64) -> Option<Film> {
     let .Some(film) = pick_picture(formats, ua, expires_s, tallest) else { return .None }
     film.heights = heights_of(formats)
     film.sound = parse_player(raw, ua) ?? core.StreamInfo {}
+    film.audio_tracks = parse_audio_tracks(formats, ua, expires_s)
     film.live = live_list(raw)
     film.ended = has_just_ended(raw, film.picture.url)
     film.picture.air.over = film.ended

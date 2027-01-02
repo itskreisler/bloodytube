@@ -6,6 +6,7 @@
     <string name="added_to_queue" formatted="false">Added to queue</string>
     <string name="all" formatted="false">All</string>
     <string name="apply" formatted="false">Apply</string>
+    <string name="audio" formatted="false">Audio</string>
     <string name="autoplay" formatted="false">Autoplay</string>
     <string name="back" formatted="false">Back</string>
     <string name="back_to_settings" formatted="false">Back to settings</string>
@@ -90,6 +91,7 @@
     <string name="news" formatted="false">News</string>
     <string name="no_comments_yet" formatted="false">No comments yet</string>
     <string name="no_connection_to_youtube" formatted="false">No connection to YouTube</string>
+    <string name="no_alternate_audio_tracks" formatted="false">No alternate audio tracks</string>
     <string name="no_connection_to_youtube_music" formatted="false">No connection to YouTube Music</string>
     <string name="no_description" formatted="false">No description</string>
     <string name="no_downloaded_songs_yet" formatted="false">No downloaded songs yet</string>

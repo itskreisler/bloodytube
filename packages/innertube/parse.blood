@@ -428,6 +428,37 @@ priv fn parse_audio_format(f: std.json.Cursor, ua: str, expires_s: u64) -> Optio
     .Some((sc, core.StreamInfo { url, user_agent: ua.clone(), mime, bitrate, duration_ms: dur_ms, expires_at_s: expires_s, air }))
 }
 
+priv fn audio_track(f: std.json.Cursor, ua: str, expires_s: u64) -> Option<(u64, AudioTrack)> {
+    let .Some((score, stream)) = parse_audio_format(f, ua, expires_s) else { return .None }
+    let .Some(meta) = opt_obj(f, "audioTrack") else { return .Some((score, AudioTrack { id: "default", stream })) }
+    let raw_id = read_str(meta, "id")
+    let in_track = read_str(meta, "languageCode")
+    let in_format = read_str(f, "language")
+    let language = if !in_track.is_empty() { in_track } else if !in_format.is_empty() { in_format } else { raw_id.split(".")[0].clone() }
+    let shown = read_str(meta, "displayName")
+    let name = if !shown.is_empty() { shown } else if opt_obj(meta, "displayName") is .Some(display) { join_runs(display) } else { "" }
+    let id = if !raw_id.is_empty() { raw_id } else if !language.is_empty() { "language:$language" } else { "default" }
+    .Some((score, AudioTrack { id, language, name, is_default: read_flag(meta, "audioIsDefault"), stream }))
+}
+
+priv struct AudioPick { score: u64, track: AudioTrack }
+
+pub fn parse_audio_tracks(af: std.json.Cursor, ua: str, exp: u64) -> Vec<AudioTrack> {
+    let picks: Vec<AudioPick> = []
+    let cur = af
+    while ((try cur.next_elem()).ok() ?? .None) is .Some(f) {
+        let .Some((score, track)) = audio_track(f, ua, exp) else { continue }
+        let at: Option<u64> = .None
+        for i in 0..picks.len() { if picks[i].track.id == track.id { at = .Some(i); break } }
+        if at is .Some(i) {
+            if score > picks[i].score { picks[i] = AudioPick { score, track } }
+        } else { picks.push(AudioPick { score, track }) }
+    }
+    let tracks: Vec<AudioTrack> = []
+    for pick in picks { tracks.push(pick.track.clone()) }
+    tracks
+}
+
 priv fn pick_best_audio(af: std.json.Cursor, ua: str, exp: u64) -> Option<core.StreamInfo> {
     let best_score: u64 = 0
     let best: Option<core.StreamInfo> = .None
