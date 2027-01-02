@@ -1,7 +1,7 @@
 namespace innertube
 
 pub const WEB_UA: str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-pub const PLAYER_UA: str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+pub const PLAYER_UA: str = WEB_UA
 
 priv const PHONE_UA: str = "com.google.android.apps.youtube.music/7.21.50 (Linux; U; Android 13) gzip"
 priv const PHONE_VERSION: str = "7.21.50"
@@ -84,12 +84,8 @@ priv struct MixBody {
 
 @derive(std.Json)
 priv struct PlayerClient {
-    clientName: str = "VISIONOS"
-    clientVersion: str = "0.1"
-    deviceMake: str = "Apple"
-    deviceModel: str = "RealityDevice14,1"
-    osName: str = "visionOS"
-    osVersion: str = "1.3.21O771"
+    clientName: str = "WEB"
+    clientVersion: str = "2.20261201.01.00"
     hl: str = "es"
     gl: str = "ES"
     visitorData: str

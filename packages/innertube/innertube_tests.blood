@@ -13,6 +13,13 @@ test "parses recorded search fixture" {
     }
 }
 
+test "video playback asks the web client for multilingual audio formats" {
+    let body = player_body("guest", "video")
+    assert body.contains("\"clientName\":\"WEB\"")
+    assert body.contains("\"clientVersion\":\"2.20261201.01.00\"")
+    assert PLAYER_UA == WEB_UA
+}
+
 test "parses recorded home playlists as cards with covers" {
     provide { std.sys.Host } {
         let raw = std.sys.Fs.read("fixtures/home.json")?
